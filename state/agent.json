@@ -3,16 +3,6 @@
   "watch": [
     {
       "target": "newsletter",
-      "sha": "d09f59201cd0d12be9d15048bcc9e04c7be01d46",
-      "merged": "2026-11-26T23:04:56+00:00",
-      "pr": "https://github.com/menckley/newsletter/pull/12",
-      "title": "🚑 « Récap géopolitique » en échec sur newsletter",
-      "issue_repo": "newsletter",
-      "issue": 11,
-      "security": false
-    },
-    {
-      "target": "newsletter",
       "sha": "fa895df0cfc581627b555dd290a8c1af56a451f3",
       "merged": "2026-11-27T05:03:02+00:00",
       "pr": "https://github.com/menckley/newsletter/pull/14",
