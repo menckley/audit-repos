@@ -28,8 +28,58 @@
       "at": "2026-12-01T09:39:36+00:00"
     },
     "newsletter": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 0,
+      "deferred": [
+        {
+          "repo": "audit-repos",
+          "number": 24,
+          "title": "[newsletter] Valoriser le récap : veille géopolitique pour PME exportatrices, étudiants et clubs d'investissement",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 21,
+          "title": "[newsletter] Mémoire entre jours : suivi des sujets, archive web et agenda de la semaine",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 20,
+          "title": "[newsletter] Passer à la sortie structurée JSON Schema de Mistral et réévaluer le modèle",
+          "obsolete": true,
+          "reason": "Rendu inutile : le récap n'utilise plus Mistral mais Claude via Claude Code (commit du 2026-11-30)."
+        },
+        {
+          "repo": "audit-repos",
+          "number": 19,
+          "title": "[newsletter] Collecte limitée aux 40 premières entrées et à la seule journée calendaire de la veille",
+          "obsolete": false
+        }
+      ],
+      "created": [
+        {
+          "repo": "audit-repos",
+          "number": 70,
+          "url": "https://github.com/menckley/audit-repos/issues/70",
+          "title": "Épingler la version de Claude Code installée par npm dans le workflow",
+          "categorie": "maintenance",
+          "auto": false,
+          "priorite": "moyenne",
+          "effort": "S"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 71,
+          "url": "https://github.com/menckley/audit-repos/issues/71",
+          "title": "README : l'heure d'exécution (5h00) ne correspond plus au cron (2h00)",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "basse",
+          "effort": "XS"
+        }
+      ],
+      "at": "2026-12-01T09:40:43+00:00"
     },
     "power-hpfc": {
       "status": "pending",
