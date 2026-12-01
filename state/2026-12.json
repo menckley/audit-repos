@@ -199,8 +199,30 @@
       "at": "2026-12-01T09:43:21+00:00"
     },
     "settlements-eex": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 0,
+      "deferred": [
+        {
+          "repo": "audit-repos",
+          "number": 57,
+          "title": "[settlements-eex] Passer le workflow à une version Python plus récente et à uv pour l'installation",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 56,
+          "title": "[settlements-eex] Historique CSV : relu et réécrit en entier chaque jour, sans contrôle de schéma ni de plausibilité",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 54,
+          "title": "[settlements-eex] Construire des indicateurs de courbe plus justes : prime à terme, roll-yield, volatilité implicite approchée",
+          "obsolete": false
+        }
+      ],
+      "created": [],
+      "at": "2026-12-01T09:44:08+00:00"
     }
   },
   "recap_issue": null,
