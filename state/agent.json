@@ -769,6 +769,14 @@
       "title": "🚑 « Récap géopolitique » en échec sur newsletter",
       "issue": "https://github.com/menckley/newsletter/issues/15",
       "security": false
+    },
+    {
+      "type": "dependabot_major",
+      "at": "2026-12-01T12:24:59+00:00",
+      "reported": false,
+      "title": "Update pyarrow requirement from <27,>=15 to >=26.0.1,<27",
+      "pr": "https://github.com/menckley/pricer/pull/22",
+      "repo": "pricer"
     }
   ],
   "last_bilan": "2026-11-27T23:20:45+00:00",
@@ -780,6 +788,7 @@
     "red:power-hpfc#17:6e3076a4101084c4cf4de046fe777a28ed1c0900",
     "major:power-hpfc#18",
     "red:power-hpfc#20:121506a60ab15e17d60d69796ed12d2111dec292",
-    "depfix:power-hpfc#22"
+    "depfix:power-hpfc#22",
+    "major:pricer#22"
   ]
 }
