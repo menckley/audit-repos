@@ -132,8 +132,71 @@
       "at": "2026-12-01T09:42:01+00:00"
     },
     "pricer": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 0,
+      "deferred": [
+        {
+          "repo": "audit-repos",
+          "number": 40,
+          "title": "[pricer] Options : remplacer l'interpolation linéaire de volatilité et le plat hors grille par un smile calibré",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 38,
+          "title": "[pricer] Réduire le bruit des outils : exclure `S101` des tests et traiter les rares alertes réelles",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 37,
+          "title": "[pricer] Marché post-ARENH (fin au 31/12/2025, VNU) : offrir des contrats à prix de gros pour clients nus",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 36,
+          "title": "[pricer] Day-ahead au pas de 15 minutes depuis le 1er octobre 2025 : valider le modèle horaire (déviation, risque, profils)",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 8,
+          "title": "[pricer] Étendre à des profils de consommation PME et à la valorisation de PPA / production renouvelable",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 7,
+          "title": "[pricer] Tester sur Python 3.13/3.14 et préparer pandas 3 (copy-on-write)",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 6,
+          "title": "[pricer] Utiliser `logging` pour tracer sources de données, repli et appels réseau",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 5,
+          "title": "[pricer] Durcir ruff, ajouter pre-commit et un typage vérifié (mypy/pyright)",
+          "obsolete": false
+        }
+      ],
+      "created": [
+        {
+          "repo": "audit-securite",
+          "number": 8,
+          "url": "https://github.com/menckley/audit-securite/issues/8",
+          "title": "Épingler par SHA les actions de pricings.yml (oubliées lors de l'épinglage de ci.yml)",
+          "categorie": "securite",
+          "auto": true,
+          "priorite": "basse",
+          "effort": "XS"
+        }
+      ],
+      "at": "2026-12-01T09:43:21+00:00"
     },
     "settlements-eex": {
       "status": "pending",
