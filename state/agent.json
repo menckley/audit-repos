@@ -1,5 +1,20 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "target": "pricer",
+      "number": 23,
+      "url": "https://github.com/menckley/pricer/pull/23",
+      "branch": "agent/pricings-yml-actions-non-epinglees",
+      "title": "Correctif de sécurité",
+      "issue_repo": "audit-securite",
+      "issue": 8,
+      "security": true,
+      "opened": "2026-12-01T12:24:14+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": ""
+    }
+  ],
   "watch": [],
   "log": [
     {
