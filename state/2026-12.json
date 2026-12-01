@@ -1,0 +1,49 @@
+{
+  "month": "2026-12",
+  "repos": {
+    "menckleys-projects": {
+      "status": "done",
+      "attempts": 0,
+      "deferred": [
+        {
+          "repo": "audit-repos",
+          "number": 13,
+          "title": "[menckleys-projects] Passer au-delà de Black-Scholes : volatilité stochastique, LSM, différences finies",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 12,
+          "title": "[menckleys-projects] Monte Carlo : graine, erreur standard et réduction de variance",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 11,
+          "title": "[menckleys-projects] Ajouter les grecques, la volatilité implicite et les options américaines",
+          "obsolete": false
+        }
+      ],
+      "created": [],
+      "at": "2026-12-01T09:39:36+00:00"
+    },
+    "newsletter": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "power-hpfc": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "pricer": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "settlements-eex": {
+      "status": "pending",
+      "attempts": 0
+    }
+  },
+  "recap_issue": null,
+  "started": "2026-12-01T09:38:47+00:00"
+}
