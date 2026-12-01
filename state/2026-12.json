@@ -82,8 +82,54 @@
       "at": "2026-12-01T09:40:43+00:00"
     },
     "power-hpfc": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 0,
+      "deferred": [
+        {
+          "repo": "audit-repos",
+          "number": 34,
+          "title": "[power-hpfc] Étendre la HPFC à d'autres zones et valoriser en service",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 33,
+          "title": "[power-hpfc] Veille : tester sur Python 3.13/3.14 et migrer le workflow quotidien",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 32,
+          "title": "[power-hpfc] Factoriser pricer_page.py et le client GitHub dupliqué",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 31,
+          "title": "[power-hpfc] Durcir ruff, ajouter pre-commit et typage (mypy/pyright)",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 30,
+          "title": "[power-hpfc] Rapport quotidien : mouvement de courbe, écart au spot, P&L de couverture",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 29,
+          "title": "[power-hpfc] Forme horaire : conditionner sur la charge résiduelle et exploiter le pas 15 min",
+          "obsolete": false
+        },
+        {
+          "repo": "audit-repos",
+          "number": 26,
+          "title": "[power-hpfc] Surface de volatilité implicite (SVI/SSVI) calibrée sur les settlements d'options EEX",
+          "obsolete": false
+        }
+      ],
+      "created": [],
+      "at": "2026-12-01T09:42:01+00:00"
     },
     "pricer": {
       "status": "pending",
