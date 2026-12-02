@@ -20,6 +20,16 @@
       "issue_repo": "audit-repos",
       "issue": 71,
       "security": false
+    },
+    {
+      "target": "settlements-eex",
+      "sha": "815325524a038cdb72c51a628f4952bb94137c2b",
+      "merged": "2026-12-02T11:13:12+00:00",
+      "pr": "https://github.com/menckley/settlements-eex/pull/12",
+      "title": "Bump charset-normalizer from 3.5.2 to 3.5.3",
+      "issue_repo": null,
+      "issue": null,
+      "security": false
     }
   ],
   "log": [
@@ -789,9 +799,25 @@
       "issue": "https://github.com/menckley/audit-repos/issues/71",
       "security": false,
       "repo": "newsletter"
+    },
+    {
+      "type": "dependabot_major",
+      "at": "2026-12-02T11:13:08+00:00",
+      "reported": true,
+      "title": "build(deps): bump the dependances-python group with 4 updates",
+      "pr": "https://github.com/menckley/power-hpfc/pull/28",
+      "repo": "power-hpfc"
+    },
+    {
+      "type": "dependabot_merged",
+      "at": "2026-12-02T11:13:13+00:00",
+      "reported": true,
+      "title": "Bump charset-normalizer from 3.5.2 to 3.5.3",
+      "pr": "https://github.com/menckley/settlements-eex/pull/12",
+      "repo": "settlements-eex"
     }
   ],
-  "last_bilan": "2026-12-01T12:32:17+00:00",
+  "last_bilan": "2026-12-02T11:13:28+00:00",
   "seen": [
     "major:settlements-eex#4",
     "major:power-hpfc#9",
@@ -801,6 +827,7 @@
     "major:power-hpfc#18",
     "red:power-hpfc#20:121506a60ab15e17d60d69796ed12d2111dec292",
     "depfix:power-hpfc#22",
-    "major:pricer#22"
+    "major:pricer#22",
+    "major:power-hpfc#28"
   ]
 }
