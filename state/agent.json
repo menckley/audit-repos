@@ -2,26 +2,6 @@
   "pending": [],
   "watch": [
     {
-      "target": "pricer",
-      "sha": "c8ca6b0e13db145b2af6eab8d55ce8afde88a4ef",
-      "merged": "2026-12-01T12:31:50+00:00",
-      "pr": "https://github.com/menckley/pricer/pull/23",
-      "title": "Correctif de sécurité",
-      "issue_repo": "audit-securite",
-      "issue": 8,
-      "security": true
-    },
-    {
-      "target": "newsletter",
-      "sha": "6b849e4c5c29aa6e57995e023f13886c78520005",
-      "merged": "2026-12-01T12:31:58+00:00",
-      "pr": "https://github.com/menckley/newsletter/pull/16",
-      "title": "[newsletter] README : l'heure d'exécution (5h00) ne correspond plus au cron (2h00)",
-      "issue_repo": "audit-repos",
-      "issue": 71,
-      "security": false
-    },
-    {
       "target": "settlements-eex",
       "sha": "815325524a038cdb72c51a628f4952bb94137c2b",
       "merged": "2026-12-02T11:13:12+00:00",
