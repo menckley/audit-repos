@@ -10,6 +10,16 @@
       "issue_repo": "power-hpfc",
       "issue": 29,
       "security": false
+    },
+    {
+      "target": "power-hpfc",
+      "sha": "d1d59e013731fbd782f9889878376fbac3400d48",
+      "merged": "2026-12-04T23:32:41+00:00",
+      "pr": "https://github.com/menckley/power-hpfc/pull/28",
+      "title": "build(deps): bump the dependances-python group with 4 updates",
+      "issue_repo": null,
+      "issue": null,
+      "security": false
     }
   ],
   "log": [
@@ -830,6 +840,14 @@
       "title": "🚑 « Santé de l'application » en échec sur power-hpfc",
       "issue": "https://github.com/menckley/power-hpfc/issues/32",
       "security": false
+    },
+    {
+      "type": "dependabot_merged",
+      "at": "2026-12-04T23:32:41+00:00",
+      "reported": false,
+      "title": "build(deps): bump the dependances-python group with 4 updates",
+      "pr": "https://github.com/menckley/power-hpfc/pull/28",
+      "repo": "power-hpfc"
     }
   ],
   "last_bilan": "2026-12-04T22:25:04+00:00",
