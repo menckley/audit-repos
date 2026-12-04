@@ -229,6 +229,17 @@ def main():
     assert not im.is_major(dep(1, "Update requests requirement from >=2.31 to >=2.34.2"))
     assert im.is_major(dep(2, "Bump pandas from 2.2.0 to 3.1.1"))
     assert not im.is_major(dep(3, "Bump actions/checkout from 4 to 7", "dependabot/github_actions/a"))
+    # PR groupée (cas réel power-hpfc#28) : décidée sur les lignes « Updates … » de la description
+    group = dep(4, "build(deps): bump the dependances-python group with 4 updates")
+    lines = ["Updates `plotly` from 7.1.0 to 7.2.0", "Updates `charset-normalizer` from 3.5.2 to 3.5.3",
+             "Updates `packaging` from 26.3 to 26.4", "Updates `uvicorn` from 0.54.0 to 0.55.0"]
+    group["body"] = "Bumps the dependances-python group with 4 updates: …\n\n" + "\n<details>…</details>\n".join(lines)
+    assert not im.is_major(group), "groupe de mises à jour mineures : traité automatiquement"
+    assert im.is_major(dict(group, body=group["body"].replace("from 26.3 to 26.4", "from 26.3 to 27.0"))), \
+        "une majeure dans le groupe : décision du propriétaire"
+    assert im.is_major(dict(group, body="\n".join(lines[:3]))), "description tronquée : prudence"
+    assert im.is_major(dict(group, body=None))
+    assert not im.is_major(dep(5, "build(deps): bump watchdog from 7.1.0 to 7.1.1 in the dependances-python group"))
     gh.dependabot_prs["pricer"] = [dep(10, "Bump pytest from 9.1 to 9.2.0"),
                                    dep(11, "Bump pyyaml from 6.0 to 6.0.3"),
                                    dep(12, "Bump pandas from 2.2 to 3.1")]

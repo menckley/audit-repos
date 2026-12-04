@@ -999,13 +999,25 @@ def send_back(gh: GitHub, state: dict, entry: dict, reason: str) -> None:
 
 
 VERSION_RE = re.compile(r"from \S*?(\d+)\S* to \S*?(\d+)\S*")
+# PR groupée (« bump the <groupe> group with N updates ») : une ligne par paquet dans la description.
+GROUP_RE = re.compile(r"group with (\d+) updates?")
+UPDATE_RE = re.compile(r"^Updates `[^`]+` from \S*?(\d+)\S* to \S*?(\d+)\S*", re.MULTILINE)
 
 
 def is_major(pr: dict) -> bool:
+    """Vrai si la mise à jour change une version majeure, ou si on ne sait pas le dire (prudence)."""
     if pr["head"]["ref"].startswith("dependabot/github_actions/"):
         return False  # versions d'actions : la CI vérifie directement leur effet
     m = VERSION_RE.search(pr["title"])
-    return not m or m[1] != m[2]
+    if m:
+        return m[1] != m[2]
+    group = GROUP_RE.search(pr["title"])
+    if not group:
+        return True
+    # Groupe : non majeur seulement si chacune de ses N mises à jour est lue et non majeure
+    # (description tronquée ou format inconnu : décision laissée au propriétaire).
+    updates = UPDATE_RE.findall(pr.get("body") or "")
+    return len(updates) < int(group[1]) or any(a != b for a, b in updates)
 
 
 def dependabot(gh: GitHub, state: dict, repos: list[str], can_claude: bool = True) -> bool:
