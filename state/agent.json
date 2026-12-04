@@ -813,6 +813,15 @@
       "title": "🚑 « Fraîcheur de l'archive » en échec sur power-hpfc",
       "issue": "https://github.com/menckley/power-hpfc/issues/31",
       "security": false
+    },
+    {
+      "type": "merged",
+      "at": "2026-12-04T17:28:00+00:00",
+      "reported": false,
+      "title": "[bot-stage] Alerte du Réparateur installée",
+      "pr": "https://github.com/menckley/bot-stage/pull/33",
+      "repo": "bot-stage",
+      "security": false
     }
   ],
   "last_bilan": "2026-12-04T08:37:30+00:00",
