@@ -817,7 +817,7 @@
     {
       "type": "merged",
       "at": "2026-12-04T17:28:00+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[bot-stage] Alerte du Réparateur installée",
       "pr": "https://github.com/menckley/bot-stage/pull/33",
       "repo": "bot-stage",
@@ -826,13 +826,13 @@
     {
       "type": "clarify",
       "at": "2026-12-04T22:24:47+00:00",
-      "reported": false,
+      "reported": true,
       "title": "🚑 « Santé de l'application » en échec sur power-hpfc",
       "issue": "https://github.com/menckley/power-hpfc/issues/32",
       "security": false
     }
   ],
-  "last_bilan": "2026-12-04T08:37:30+00:00",
+  "last_bilan": "2026-12-04T22:25:04+00:00",
   "seen": [
     "major:settlements-eex#4",
     "major:power-hpfc#9",
