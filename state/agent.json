@@ -2,16 +2,6 @@
   "pending": [],
   "watch": [
     {
-      "target": "settlements-eex",
-      "sha": "815325524a038cdb72c51a628f4952bb94137c2b",
-      "merged": "2026-12-02T11:13:12+00:00",
-      "pr": "https://github.com/menckley/settlements-eex/pull/12",
-      "title": "Bump charset-normalizer from 3.5.2 to 3.5.3",
-      "issue_repo": null,
-      "issue": null,
-      "security": false
-    },
-    {
       "target": "power-hpfc",
       "sha": "ac0d477851a5ee47807386defe6ce2733ebf431f",
       "merged": "2026-12-04T08:36:02+00:00",
