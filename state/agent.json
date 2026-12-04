@@ -843,6 +843,7 @@
     "red:power-hpfc#20:121506a60ab15e17d60d69796ed12d2111dec292",
     "depfix:power-hpfc#22",
     "major:pricer#22",
-    "major:power-hpfc#28"
+    "major:power-hpfc#28",
+    "depfix:power-hpfc#28"
   ]
 }
