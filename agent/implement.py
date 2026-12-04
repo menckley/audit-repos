@@ -19,6 +19,8 @@ import base64
 import json
 import os
 import re
+import shutil
+import subprocess
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -39,6 +41,8 @@ CODE_TOOLS = READ_TOOLS + [
     "Bash(pytest:*)", "Bash(python:*)", "Bash(ruff:*)", "Bash(uv:*)",
     "Bash(python3:*)", "Bash(pip3 install:*)", "Bash(python3 -m pip install:*)",
     "Bash(python3 -m pytest:*)",
+    # Incidents : dépôts liés clonés à côté (lecture, et commit dans ceux qui sont modifiables).
+    "Bash(cd:*)", "Bash(git -C:*)",
 ]
 STATE_PATH = ROOT / "state" / "agent.json"
 # Labels qui signifient « déjà pris en charge » ou « attend le propriétaire ».
@@ -275,22 +279,165 @@ def clean_generated(repo_dir: Path) -> bool:
     return True
 
 
+# --------------------------------------------------------------------------- dépôts liés (incidents)
+
+MAX_RELATED = 4
+MAX_RELATED_KB = 500_000          # au-delà, le dépôt n'est pas cloné à chaque incident
+STEP_RE = re.compile(r"^(\s*)- ")
+
+
+def checkout_paths(workflow: str) -> dict[str, str]:
+    """Dossier (`path:`) où chaque étape actions/checkout d'un workflow récupère un autre dépôt du
+    propriétaire : `{nom du dépôt: dossier}`."""
+    lines, found = workflow.splitlines(), {}
+    for i, line in enumerate(lines):
+        m = re.search(rf"repository:\s*['\"]?{re.escape(OWNER)}/([A-Za-z0-9_.-]+)", line)
+        if not m:
+            continue
+        start = next((j for j in range(i, -1, -1) if STEP_RE.match(lines[j])), i)
+        indent = len(STEP_RE.match(lines[start])[1]) if STEP_RE.match(lines[start]) else 0
+        for line2 in lines[start + 1:]:
+            step = STEP_RE.match(line2)
+            if step and len(step[1]) <= indent:
+                break
+            p = re.search(r"^\s*path:\s*['\"]?([^'\"\s#]+)", line2)
+            if p:
+                found[m[1].removesuffix(".git")] = p[1]
+                break
+    return found
+
+
+def related_repos(gh: GitHub, target: str, repo_dir: Path) -> list[dict]:
+    """Autres dépôts du propriétaire dont dépend `target` : cités dans ses fichiers suivis (workflows,
+    dépendances, code). Jamais ce dépôt-ci, celui des failles, ni les dépôts exclus."""
+    pattern = re.compile(rf"(?<![\w.-]){re.escape(OWNER)}/([A-Za-z0-9_.-]+)")
+    skip = {target, PUBLIC_REPO, SECURITY_REPO, *CONFIG["exclude"]}
+    names, paths = [], {}
+    for rel in sh("git", "ls-files", cwd=repo_dir).splitlines():
+        f = repo_dir / rel
+        try:
+            if f.stat().st_size > 512_000:
+                continue
+            text = f.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if rel.startswith(".github/workflows/"):
+            paths.update(checkout_paths(text))
+        for m in pattern.finditer(text):
+            name = m[1].removesuffix(".git").rstrip(".")
+            if name and name not in skip and name not in names:
+                names.append(name)
+    found = []
+    for name in names:
+        try:
+            info = gh.repo(name)
+        except GitHubError:
+            continue                           # pas un dépôt (texte qui y ressemble) ou inaccessible
+        if not info or info.get("archived") or info.get("size", 0) > MAX_RELATED_KB:
+            continue
+        found.append({"name": name, "private": bool(info.get("private")),
+                      "base": info.get("default_branch", "main"), "path": paths.get(name)})
+        if len(found) == MAX_RELATED:
+            break
+    return found
+
+
+def clone_related(rel: dict, dest: Path) -> None:
+    """Clone un dépôt lié. Dépôt privé : le token passe par un en-tête donné à cette seule commande
+    (`git -c`), jamais écrit dans le clone que Claude lit."""
+    if dest.exists():
+        shutil.rmtree(dest)
+    args = ["git"]
+    token = os.environ.get("GH_PAT")
+    if rel["private"] and token:
+        basic = base64.b64encode(f"x-access-token:{token}".encode()).decode()
+        args += ["-c", f"http.extraHeader=Authorization: Basic {basic}"]
+    depth = ["--depth", "1"] if rel["private"] else []
+    sh(*args, "clone", "--quiet", *depth, f"https://github.com/{OWNER}/{rel['name']}.git", str(dest),
+       timeout=900)
+
+
+def prepare_related(gh: GitHub, target: str, repo_dir: Path, work: Path, branch: str) -> list[dict]:
+    """Clone les dépôts liés pour que Claude puisse lire leur code, reproduire la panne sur les vraies
+    données et, pour les dépôts publics, y commiter une correction (PR liée, mergée en premier).
+    Un dépôt que les workflows récupèrent dans un dossier ignoré par git (ex. `data/`) y est cloné."""
+    ready = []
+    for rel in related_repos(gh, target, repo_dir):
+        p = rel["path"]
+        inside = bool(p) and ".." not in Path(p).parts and not Path(p).is_absolute() \
+            and is_ignored(repo_dir, p)
+        dest = repo_dir / p if inside else work / "lies" / rel["name"]
+        try:
+            clone_related(rel, dest)
+        except Exception as exc:  # noqa: BLE001 — un dépôt lié manquant n'empêche pas l'incident
+            print(f"  ⚠️ dépôt lié {rel['name']} non cloné : {scrub(str(exc))[:200]}")
+            continue
+        rel = dict(rel, dir=dest, writable=not rel["private"], branch=f"{branch}-{target}")
+        if rel["writable"]:
+            sh("git", "checkout", "-q", "-B", rel["branch"], cwd=dest)
+            git_identity(dest)
+        ready.append(rel)
+    return ready
+
+
+def is_ignored(repo_dir: Path, path: str) -> bool:
+    """Vrai si git ignore ce chemin : un clone qui y est placé ne peut pas être commité par erreur."""
+    # « data/ » dans .gitignore ne vise que les dossiers : le chemin, pas encore créé, est testé comme tel.
+    return any(subprocess.run(["git", "check-ignore", "-q", p], cwd=repo_dir, capture_output=True).returncode == 0
+               for p in (path, path.rstrip("/") + "/"))
+
+
+def describe_related(related: list[dict]) -> str:
+    if not related:
+        return "(aucun autre dépôt du propriétaire n'est cité par ce dépôt)"
+    lines = []
+    for r in related:
+        mode = (f"**modifiable** : branche `{r['branch']}` déjà créée ; commite dans ce dossier si la "
+                "correction doit s'y faire" if r["writable"] else "**lecture seule** (dépôt privé)")
+        lines.append(f"- `{OWNER}/{r['name']}` → `{r['dir']}` — {mode}")
+    return "\n".join(lines)
+
+
+def commit_count(repo_dir: Path, base: str) -> int:
+    return int(sh("git", "rev-list", "--count", f"origin/{base}..HEAD", cwd=repo_dir).strip())
+
+
+def open_or_update_pr(gh: GitHub, target: str, branch: str, base: str, title: str, body: str) -> dict:
+    existing = gh.open_pr_for(target, branch)
+    if existing:
+        # Nouvelle tentative sur la même branche : la description doit refléter ce travail-ci.
+        gh.write("PATCH", f"/repos/{OWNER}/{target}/pulls/{existing['number']}",
+                 {"title": (title or existing["title"])[:250], "body": body})
+        return existing
+    return gh.create_pr(target, branch, base, title, body)
+
+
 def code_task(gh: GitHub, target: str, branch: str, values: dict[str, str],
-              issue_ref: str | None, prompt_name: str = "implement.md") -> dict:
-    """Clone, laisse Claude travailler sur une branche, pousse et ouvre (ou réutilise) la PR."""
+              issue_ref: str | None, prompt_name: str = "implement.md", related: bool = False) -> dict:
+    """Clone, laisse Claude travailler sur une branche, pousse et ouvre (ou réutilise) la PR.
+
+    Avec `related` (incidents), les dépôts liés sont clonés à côté ; une correction commitée dans l'un
+    d'eux donne une PR liée, listée dans `_companions` du résultat. Si seuls des dépôts liés ont changé,
+    le résultat est la première de ces PR (`_target` = son dépôt)."""
     base = gh.repo(target)["default_branch"]
     work = tmp_dir("implement")
     repo_dir = fresh_clone(target, work / target)
     sh("git", "checkout", "-q", "-B", branch, cwd=repo_dir)
     git_identity(repo_dir)
+    deps = prepare_related(gh, target, repo_dir, work, branch) if related else []
 
     report = work / f"{branch.replace('/', '-')}-pr.md"
     report.unlink(missing_ok=True)
-    prompt = render(prompt_name, {**values, "PR_PATH": str(report), "BASE": base})
+    prompt = render(prompt_name, {**values, "PR_PATH": str(report), "BASE": base,
+                                  "RELATED": describe_related(deps)})
     turns = CONFIG["incident_max_turns"] if prompt_name == "incident.md" else CONFIG["implement_max_turns"]
     final = run_claude(prompt, repo_dir, CODE_TOOLS, turns)
-    commits = int(sh("git", "rev-list", "--count", f"origin/{base}..HEAD", cwd=repo_dir).strip())
-    if commits == 0 and final.startswith(MAX_TURNS_MARK):
+
+    def changed() -> list[dict]:
+        return [d for d in deps if d["writable"] and commit_count(d["dir"], d["base"]) > 0]
+
+    commits = commit_count(repo_dir, base)
+    if commits == 0 and not changed() and final.startswith(MAX_TURNS_MARK):
         # Arrêté en plein travail : on reprend une fois, avec deux fois plus de marge.
         print(f"  ↻ limite de {turns} tours atteinte sans commit : nouvelle tentative ({turns * 2} tours)")
         final = run_claude(prompt + "\n\nC'est ta **seconde tentative** : la première s'est arrêtée faute "
@@ -298,27 +445,37 @@ def code_task(gh: GitHub, target: str, branch: str, values: dict[str, str],
                            repo_dir, CODE_TOOLS, turns * 2)
 
     title, body = read_report(report)
-    commits = int(sh("git", "rev-list", "--count", f"origin/{base}..HEAD", cwd=repo_dir).strip())
-    if commits == 0:
+    commits, dep_changes = commit_count(repo_dir, base), changed()
+    if commits == 0 and not dep_changes:
         # Sans rapport écrit, le dernier message de Claude explique en général pourquoi.
         raise NoChange("\n\n".join(x for x in (title, body) if x) or truncate(final or "", 5000)
                        or "Claude n'a produit aucun commit, sans explication.")
-    clean_generated(repo_dir)
-    push(repo_dir, target, branch, force=True)
 
     footer_lines = ["", "---"]
     if issue_ref:
         footer_lines.append(f"Closes {issue_ref}")
     footer_lines.append("🛠️ Préparée par le Développeur (Claude Code). Mergée automatiquement "
                         "si la CI est verte.")
-    full_body = (body or "_(pas de description)_") + "\n" + "\n".join(footer_lines)
-    existing = gh.open_pr_for(target, branch)
-    if existing:
-        # Nouvelle tentative sur la même branche : la description doit refléter ce travail-ci.
-        gh.write("PATCH", f"/repos/{OWNER}/{target}/pulls/{existing['number']}",
-                 {"title": (title or existing["title"])[:250], "body": full_body})
-        return existing
-    return gh.create_pr(target, branch, base, title or f"Tâche d'audit {branch}", full_body)
+    companions = []
+    for d in dep_changes:
+        clean_generated(d["dir"])
+        push(d["dir"], d["name"], d["branch"], force=True)
+        dep_body = ((body or "_(pas de description)_") + "\n\n---\n"
+                    f"🔗 Partie `{d['name']}` de la correction de l'incident {issue_ref or target}"
+                    + (" (mergée avant la PR de " + target + ")" if commits else "")
+                    + ". Mergée automatiquement si la CI est verte.\n🛠️ Préparée par le Développeur (Claude Code).")
+        pr = open_or_update_pr(gh, d["name"], d["branch"], d["base"],
+                               title or f"Correction liée à {target}", dep_body)
+        companions.append(dict(pr, _target=d["name"], _branch=d["branch"]))
+    if commits == 0:
+        first, rest = companions[0], companions[1:]
+        return dict(first, _companions=rest)
+    clean_generated(repo_dir)
+    push(repo_dir, target, branch, force=True)
+    full_body = (body or "_(pas de description)_") + "\n" + "\n".join(
+        footer_lines + [f"🔗 Mergée après : {c['html_url']}" for c in companions])
+    pr = open_or_update_pr(gh, target, branch, base, title or f"Tâche d'audit {branch}", full_body)
+    return dict(pr, _companions=companions) if companions else pr
 
 
 def fix_ci(gh: GitHub, entry: dict, failed: list[dict], pr_title: str) -> bool:
@@ -572,7 +729,7 @@ def start_incident(gh: GitHub, state: dict, repo: str, issue: dict) -> None:
     broken = [{"id": r["workflow_id"], "name": r["name"]} for r in failing_workflows(gh, repo)]  # cause d'abord
     try:
         pr = code_task(gh, repo, f"agent/incident-{number}", values, issue_url(repo, number),
-                       prompt_name="incident.md")
+                       prompt_name="incident.md", related=True)
     except QuotaExhausted:
         relabel(gh, repo, number, ["en-cours"], [INCIDENT_LABEL])
         raise
@@ -589,13 +746,26 @@ def start_incident(gh: GitHub, state: dict, repo: str, issue: dict) -> None:
         log(state, "failed", title=issue["title"], issue=issue_url(repo, number), security=False,
             detail=truncate(scrub(str(exc)), 300))
         return
+    companions = pr.get("_companions", [])
+    known = {e["url"] for e in state["pending"]}
+    for c in companions:                       # PR liées (autres dépôts) : mergées avant la principale
+        if c["html_url"] not in known:
+            state["pending"].append({
+                "target": c["_target"], "number": c["number"], "url": c["html_url"], "branch": c["_branch"],
+                "title": issue["title"], "issue_repo": repo, "issue": number, "security": False,
+                "opened": iso(now()), "fix_attempted": False, "branch_updated": False, "human": "",
+                "kind": "companion"})
     state["pending"].append({
-        "target": repo, "number": pr["number"], "url": pr["html_url"], "branch": f"agent/incident-{number}",
+        "target": pr.get("_target", repo), "number": pr["number"], "url": pr["html_url"],
+        "branch": pr.get("_branch", f"agent/incident-{number}"),
         "title": issue["title"], "issue_repo": repo, "issue": number, "security": False,
         "opened": iso(now()), "fix_attempted": False, "branch_updated": False, "human": "",
-        "kind": "incident", "relaunch": broken})
+        "kind": "incident", "relaunch": broken, "relaunch_repo": repo,
+        "after": [c["html_url"] for c in companions]})
+    links = "\n".join(f"- d'abord, dans `{c['_target']}` : {c['html_url']}" for c in companions)
     gh.comment(repo, number, f"🔧 Correction proposée : {pr['html_url']}\n\n"
-               "Elle sera mergée automatiquement dès que la CI sera verte.")
+               + (f"Elle s'appuie sur une ou plusieurs PR liées, mergées avant elle :\n{links}\n\n" if links else "")
+               + "Elle sera mergée automatiquement dès que la CI sera verte.")
     relabel(gh, repo, number, ["en-cours"], ["pr-ouverte"])
 
 
@@ -616,14 +786,29 @@ def pull_with_mergeable(gh: GitHub, repo: str, number: int) -> dict:
 def advance_pending(gh: GitHub, state: dict, can_claude: bool) -> bool:
     """Fait avancer les PR ouvertes par l'agent. Renvoie False si le quota a été épuisé."""
     for entry in list(state["pending"]):
+        if entry not in state["pending"]:
+            continue                           # retirée pendant ce passage (PR liée en échec)
         target, number = entry["target"], entry["number"]
+        waiting = [u for u in entry.get("after", []) if any(e["url"] == u for e in state["pending"])]
+        if waiting:
+            print(f"  PR {target}#{number} : attend le merge de {', '.join(waiting)}")
+            continue
         pr = pull_with_mergeable(gh, target, number)
         if pr["merged"]:
             finish_merged(gh, state, entry, pr.get("merge_commit_sha"))
             continue
         if pr["state"] == "closed":  # fermée à la main par le propriétaire
             state["pending"].remove(entry)
-            relabel(gh, entry["issue_repo"], entry["issue"], ["pr-ouverte"], [])
+            if entry.get("kind") == "companion":
+                companion_failed(gh, state, entry, "elle a été fermée sans être mergée.")
+            else:
+                relabel(gh, entry["issue_repo"], entry["issue"], ["pr-ouverte"], [])
+            continue
+        if entry.pop("rerun_checks", False):
+            # Les PR liées viennent d'être mergées : la CI de celle-ci (qui peut lire le code des
+            # dépôts liés, comme le contrôle de santé de l'application) est relancée une fois.
+            rerun_failed_checks(gh, target, pr["head"]["sha"])
+            entry["opened"] = iso(now())
             continue
         status, failed = ci_status(gh, target, pr["head"]["sha"], parse(entry["opened"]))
         print(f"  PR {target}#{number} : CI {status}")
@@ -658,7 +843,9 @@ def advance_pending(gh: GitHub, state: dict, can_claude: bool) -> bool:
                     continue
                 except GitHubError:
                     pass  # conflit réel : on refait la tâche
-            if once(state, f"redo:{target}#{number}"):
+            if entry.get("kind") == "companion":
+                send_back(gh, state, entry, "conflit avec la branche principale de ce dépôt lié.")
+            elif once(state, f"redo:{target}#{number}"):
                 redo(gh, state, entry)
             else:
                 send_back(gh, state, entry, "conflit avec la branche principale, même après "
@@ -685,6 +872,21 @@ def redo(gh: GitHub, state: dict, entry: dict) -> None:
     print(f"  🔁 à refaire (conflit) : {entry['url']}")
 
 
+def rerun_failed_checks(gh: GitHub, repo: str, sha: str) -> None:
+    for run in gh.workflow_runs(repo, head_sha=sha):
+        if run.get("status") == "completed" and run.get("conclusion") in BAD_CONCLUSIONS:
+            try:
+                gh.write("POST", f"/repos/{OWNER}/{repo}/actions/runs/{run['id']}/rerun-failed-jobs")
+            except GitHubError as exc:
+                print(f"  ⚠️ relance de « {run.get('name')} » impossible ({exc.status})")
+
+
+def companion_failed(gh: GitHub, state: dict, entry: dict, reason: str) -> None:
+    """Une PR liée ne sera pas mergée : la PR principale, qui en dépend, est renvoyée elle aussi."""
+    for main in [e for e in state["pending"] if entry["url"] in e.get("after", [])]:
+        send_back(gh, state, main, f"la PR liée {entry['url']} n'a pas été mergée : {reason}")
+
+
 def wait_for_dispatched_run(gh: GitHub, repo: str, workflow_id: int, since: str) -> dict | None:
     """Attend la fin du run lancé à la main (workflow_dispatch) après `since`."""
     deadline = time.time() + CONFIG["relaunch_wait_minutes"] * 60
@@ -705,7 +907,7 @@ def relaunch_repaired(gh: GitHub, entry: dict) -> None:
     workflows = entry.get("relaunch") or []
     if not workflows:
         return
-    target = entry["target"]
+    target = entry.get("relaunch_repo") or entry["target"]   # workflows du dépôt de l'incident
     base = gh.repo(target)["default_branch"]
     lines = []
     for wf in workflows:
@@ -734,6 +936,20 @@ def finish_merged(gh: GitHub, state: dict, entry: dict, sha: str | None) -> None
     state["pending"].remove(entry)
     gh.delete_branch(entry["target"], entry["branch"])
     repo, number = entry["issue_repo"], entry["issue"]
+    if entry.get("kind") == "companion":
+        # PR liée : l'incident reste ouvert, la PR principale reprend (CI relancée sur le code à jour).
+        gh.comment(repo, number, f"✅ PR liée mergée automatiquement (CI verte) : {entry['url']}")
+        for main in state["pending"]:
+            if entry["url"] in main.get("after", []):
+                main["after"].remove(entry["url"])
+                main["rerun_checks"] = True
+        state["watch"].append({"target": entry["target"], "sha": sha, "merged": iso(now()),
+                               "pr": entry["url"], "title": entry["title"], "issue_repo": repo,
+                               "issue": number, "security": entry["security"]})
+        log(state, "merged", title=entry["title"], pr=entry["url"], issue=issue_url(repo, number),
+            security=entry["security"], repo=entry["target"])
+        print(f"  ✓ PR liée mergée : {entry['url']}")
+        return
     gh.comment(repo, number, f"✅ Mergée automatiquement (CI verte) : {entry['url']}")
     relabel(gh, repo, number, ["pr-ouverte"], ["mergé"])
     relaunch_repaired(gh, entry)
@@ -753,6 +969,13 @@ def send_back(gh: GitHub, state: dict, entry: dict, reason: str) -> None:
     """Renvoie la tâche au propriétaire : PR laissée ouverte, cases à cocher remises."""
     state["pending"].remove(entry)
     repo, number = entry["issue_repo"], entry["issue"]
+    if entry.get("kind") == "companion":
+        gh.comment(repo, number, f"⚠️ Je ne merge pas automatiquement la PR liée {entry['url']} : {reason}\n\n"
+                   "Elle reste ouverte : tu peux la merger toi-même.")
+        log(state, "review", title=entry["title"], pr=entry["url"], issue=issue_url(repo, number),
+            security=entry["security"], detail=reason)
+        companion_failed(gh, state, entry, reason)
+        return
     incident = entry.get("kind") == "incident"
     if incident and once(state, f"incident-retry:{repo}#{number}"):
         # Un incident n'attend pas : on le reprend une fois de zéro avant de solliciter le propriétaire.

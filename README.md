@@ -12,6 +12,14 @@ Ils ne se parlent qu'à travers les issues : l'Auditeur les écrit, le Développ
 
 - **🚑 Le Réparateur** (workflow réutilisable `reparateur.yml`) : appelé par le fichier `.github/workflows/alerte.yml` que le Développeur installe et tient à jour dans chaque repo. Dès qu'un workflow échoue sur la branche principale, il le relance. Si l'échec persiste, il annule les merges de PR arrivés depuis le dernier run réussi (un seul en général, plusieurs si des merges rapprochés ont empêché les runs intermédiaires), relance le workflow et me prévient par une issue (donc un e-mail). Si l'annulation ne suffit pas, il rétablit le changement et m'alerte. Il n'annule jamais un commit poussé directement, ni deux fois le même. Après une réparation, les autres workflows en échec sont relancés sur le code réparé. Si la panne n'est pas réglée, ou si la réparation a annulé des changements utiles, il passe la main au Développeur (label `à-développer` sur l'incident) : celui-ci analyse la panne avec Claude et propose une vraie correction, mergée si la CI est verte.
 
+  Pour un incident, le Développeur clone aussi à côté les **dépôts liés** : mes autres dépôts que
+  le dépôt en panne utilise (cités dans ses workflows, ses dépendances ou son code). Claude peut
+  ainsi lire leur code et reproduire la panne sur les vraies données (un dépôt privé de données est
+  placé là où les workflows le mettent, ex. `data/`, en lecture seule ; le token n'est jamais écrit
+  dans le clone). Si la correction doit toucher un dépôt lié public, une **PR liée** y est ouverte :
+  elle est mergée d'abord (CI verte), puis la CI de la PR principale est relancée avant son merge.
+  Si la PR liée n'est pas mergée, la principale ne l'est pas non plus. Jamais `audit-securite`.
+
 ## Fonctionnement
 
 ```

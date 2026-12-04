@@ -20,6 +20,23 @@ prudent, minimal et testé.
 
 {{FAILURES}}
 
+## Dépôts liés (clonés pour toi)
+
+Autres dépôts du propriétaire que ce dépôt utilise (cités dans ses workflows, ses dépendances ou son
+code) :
+
+{{RELATED}}
+
+- Un dépôt **lecture seule** ne se modifie jamais. S'il contient des données (ex. une archive
+  récupérée dans `data/` par les workflows), il est placé là où les workflows le mettent :
+  **reproduis la panne sur ces vraies données**, c'est souvent le seul moyen quand elle vient d'elles.
+- Un dépôt **modifiable** peut recevoir une partie de la correction : commite dans son dossier, sur la
+  branche déjà créée (`git -C <dossier> add …`, `git -C <dossier> commit …`). Une PR y sera ouverte et
+  mergée **avant** celle de ce dépôt, chacune seulement si sa CI est verte. Lance aussi ses tests.
+  Chaque dépôt doit rester fonctionnel avec l'ancienne version de l'autre (l'un est mergé avant
+  l'autre, et une application peut charger le dernier code d'un dépôt à tout moment).
+- Pour installer un dépôt lié dans l'environnement : `pip install -e <dossier>`.
+
 ## Astuce : épingler une action GitHub par SHA
 
 Pour obtenir le SHA d'une version, utilise `git ls-remote` (lecture seule), par exemple :
@@ -54,6 +71,12 @@ Pour obtenir le SHA d'une version, utilise `git ls-remote` (lecture seule), par 
 
 1. **Comprends la cause réelle** : lis les échecs, reproduis-les (installe les dépendances,
    lance les tests). Regarde l'historique récent (`git log`) et ce que le Réparateur a annulé.
+   **Trouve la ligne exacte qui lève l'erreur** avant de conclure : cherche le message (ou sa partie
+   fixe) dans ce dépôt, dans les dépôts liés et dans les paquets installés
+   (`python -c "import x; print(x.__file__)"`), puis remonte la chaîne d'appels. Une fonction d'un
+   autre paquet rappelle souvent du code de ce dépôt : ne dis jamais que la cause est ailleurs sans
+   avoir lu le code appelé. Si un correctif récent a traité la même panne ailleurs (`git log`),
+   vérifie que **tous** les chemins qui lisent la même donnée en profitent.
 2. **Si la branche principale est déjà saine** (le Réparateur a annulé le fautif) : réintègre
    ce qui était utile dans les changements annulés, **sans** la cause de la panne. Exemple
    typique : une mise à jour de dépendance incompatible. Garde les autres mises à jour, laisse
@@ -61,7 +84,10 @@ Pour obtenir le SHA d'une version, utilise `git ls-remote` (lecture seule), par 
    `.github/dependabot.yml`, avec un commentaire qui explique pourquoi).
 3. **Si la branche principale est encore cassée** : corrige la cause (code, dépendances,
    configuration). Si la panne vient de l'extérieur (service indisponible, données
-   absentes), rends le code robuste à ce cas plutôt que de masquer l'erreur.
+   absentes), rends le code robuste à ce cas plutôt que de masquer l'erreur : tolérance
+   explicite et bornée, jamais de valeur inventée, contrôle strict conservé partout ailleurs.
+   Si tu vois une étape qui avale la même erreur sans alerter (`continue-on-error`, `except`
+   trop large), corrige-la aussi ou signale-la.
 4. **Fichiers de verrouillage** : si le projet utilise `uv` (`uv.lock`), installe-le
    (`pip install uv`), utilise `uv lock` et régénère les fichiers dérivés exactement comme la
    CI le vérifie (lis `.github/workflows/`). Ne modifie jamais un fichier de verrouillage à
@@ -72,7 +98,8 @@ Pour obtenir le SHA d'une version, utilise `git ls-remote` (lecture seule), par 
 
 ## Si tu ne peux pas corriger proprement
 
-Si la cause est hors de portée (service externe en panne, décision humaine nécessaire) :
+Si la cause est hors de portée (service externe en panne, décision humaine nécessaire, dépôt
+en lecture seule à modifier) :
 **ne commite rien** et explique précisément la situation et ce que le propriétaire doit
 faire, dans le fichier ci-dessous.
 

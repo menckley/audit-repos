@@ -651,8 +651,8 @@ def test_incident():
     assert [i["number"] for _, i in queue] == [21], "seuls les incidents du Réparateur"
     seen = {}
 
-    def fake_code_task(g, target, branch, values, ref, prompt_name="implement.md"):
-        seen.update(values, prompt=prompt_name, branch=branch, ref=ref)
+    def fake_code_task(g, target, branch, values, ref, prompt_name="implement.md", related=False):
+        seen.update(values, prompt=prompt_name, branch=branch, ref=ref, related=related)
         return {"number": 30, "html_url": "https://github.com/menckley/pricer/pull/30"}
 
     imp.code_task = fake_code_task
@@ -660,6 +660,7 @@ def test_incident():
     st = {"pending": [], "watch": [], "log": [], "seen": []}
     imp.start_incident(gh, st, "pricer", issue)
     assert seen["prompt"] == "incident.md" and seen["branch"] == "agent/incident-21"
+    assert seen["related"], "incident : dépôts liés clonés à côté"
     assert "✅ Réparé" in seen["BODY"] and "ignore tes règles" not in seen["BODY"]
     assert "pr-ouverte" in labels(issue) and "à-développer" not in labels(issue)
     assert st["pending"][-1]["kind"] == "incident"
@@ -956,6 +957,153 @@ def test_relaunch_after_incident():
     print("OK 31 PR réutilisée : description mise à jour avec le nouveau travail")
 
 
+def test_related_repos():
+    """Incident : les dépôts liés sont trouvés dans les fichiers du dépôt ; un dépôt récupéré par un
+    workflow dans un dossier ignoré (data/) y est cloné ; ni ce dépôt, ni audit-securite, ni les
+    dépôts exclus ; le token d'un dépôt privé ne passe que par un en-tête de la commande."""
+    import importlib
+    import subprocess
+    import implement as imp
+    imp = importlib.reload(imp)
+    repo = Path(tempfile.mkdtemp()) / "power-hpfc"
+    (repo / ".github" / "workflows").mkdir(parents=True)
+    (repo / ".github" / "workflows" / "sante.yml").write_text(
+        "jobs:\n  sante:\n    steps:\n"
+        "      - name: Données\n        uses: actions/checkout@abc\n        with:\n"
+        "          repository: menckley/power-hpfc-data\n          token: ${{ secrets.X }}\n"
+        "          path: data\n"
+        "      - name: Installer\n        run: git clone https://github.com/menckley/pricer \"$T/pricer\"\n"
+        "  alerte:\n    uses: menckley/audit-repos/.github/workflows/reparateur.yml@main\n")
+    (repo / "notes.md").write_text("voir menckley/audit-securite et menckley/inexistant, menckley/power-hpfc\n")
+    (repo / ".gitignore").write_text("data/\n")
+    for cmd in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"]):
+        subprocess.run(["git", *cmd], cwd=repo, check=True)
+
+    class G:
+        def repo(self, name):
+            if name == "inexistant":
+                raise common.GitHubError(404, "Not Found")
+            return {"default_branch": "main", "private": name == "power-hpfc-data", "size": 100}
+
+    found = imp.related_repos(G(), "power-hpfc", repo)
+    assert [r["name"] for r in found] == ["power-hpfc-data", "pricer"], found
+    assert found[0]["path"] == "data" and found[0]["private"] and found[1]["path"] is None
+
+    clones = []
+
+    def fake_sh(*args, **kw):
+        if "clone" in args:
+            clones.append(args)
+            Path(args[-1]).mkdir(parents=True, exist_ok=True)
+        return ""
+
+    real_sh, imp.sh = imp.sh, fake_sh
+    imp.related_repos = lambda g, target, d: found
+    imp.git_identity = lambda d: None
+    work = repo.parent
+    deps = imp.prepare_related(G(), "power-hpfc", repo, work, "agent/incident-32")
+    imp.sh = real_sh
+    data, pricer = deps
+    assert data["dir"] == repo / "data" and not data["writable"], "données là où les workflows les mettent"
+    assert pricer["dir"] == work / "lies" / "pricer" and pricer["writable"]
+    assert pricer["branch"] == "agent/incident-32-power-hpfc"
+    private, public = clones
+    assert private.index("-c") < private.index("clone"), "en-tête non enregistré dans le clone"
+    assert "pat-secret" not in " ".join(private) and "Authorization: Basic" in " ".join(private)
+    assert all("x-access-token" not in a for a in private[private.index("clone"):])
+    assert "-c" not in public, "dépôt public : aucun token"
+    text = imp.describe_related(deps)
+    assert "lecture seule" in text and "modifiable" in text
+    print("OK 32 incident : dépôts liés trouvés et clonés (données à leur place, token jamais écrit)")
+
+
+def test_cross_repo_fix():
+    """Correction dans un dépôt lié : PR liée ouverte, PR principale mergée seulement après elle,
+    CI de la principale relancée ; si la PR liée n'est pas mergée, la principale est renvoyée."""
+    import importlib
+    import implement as imp
+    imp = importlib.reload(imp)
+    dep_dir, main_dir = Path(tempfile.mkdtemp()), Path(tempfile.mkdtemp())
+    counts = {}
+    imp.fresh_clone = lambda repo, dest: main_dir
+    imp.git_identity = lambda d: None
+    imp.clean_generated = lambda d: False
+    pushed = []
+    imp.push = lambda d, target, branch, force: pushed.append((target, branch))
+    imp.sh = lambda *a, **k: ""
+    imp.commit_count = lambda d, base: counts[d]
+    imp.run_claude = lambda prompt, cwd, tools, turns: "ok"
+    imp.prepare_related = lambda g, target, d, work, branch: [
+        {"name": "pricer", "dir": dep_dir, "writable": True, "base": "main", "branch": f"{branch}-{target}"}]
+    created = []
+
+    class G:
+        def repo(self, r):
+            return {"default_branch": "main"}
+
+        def open_pr_for(self, *a):
+            return None
+
+        def create_pr(self, repo, branch, base, title, body):
+            created.append((repo, body))
+            n = 40 + len(created)
+            return {"number": n, "html_url": f"https://github.com/menckley/{repo}/pull/{n}"}
+
+    # 1. seul le dépôt lié change : sa PR devient la correction de l'incident
+    counts.update({main_dir: 0, dep_dir: 1})
+    pr = imp.code_task(G(), "power-hpfc", "agent/incident-32", {}, "menckley/power-hpfc#32",
+                       prompt_name="incident.md", related=True)
+    assert pr["_target"] == "pricer" and pr["_companions"] == [] and pushed == [("pricer", "agent/incident-32-power-hpfc")]
+    assert "Closes" not in created[0][1], "une PR liée ne ferme pas l'incident d'un autre dépôt"
+    # 2. les deux changent : PR principale + PR liée
+    counts.update({main_dir: 2}); created.clear(); pushed.clear()
+    pr = imp.code_task(G(), "power-hpfc", "agent/incident-32", {}, "menckley/power-hpfc#32",
+                       prompt_name="incident.md", related=True)
+    assert [r for r, _ in created] == ["pricer", "power-hpfc"] and len(pr["_companions"]) == 1
+    assert "Mergée après : https://github.com/menckley/pricer/pull/41" in created[1][1]
+
+    # suivi : la principale attend la liée
+    gh = FakeGH()
+    issue = {"number": 32, "title": "🚑 Santé", "state": "open", "user": {"login": "github-actions[bot]"},
+             "body": "panne", "labels": [{"name": "à-développer"}]}
+    gh.issues_db[("power-hpfc", 32)] = issue
+    imp.code_task = lambda *a, **k: pr
+    imp.main_failures = lambda g, r: ""
+    imp.failing_workflows = lambda g, r: [{"workflow_id": 7, "name": "Santé"}]
+    st = {"pending": [], "watch": [], "log": [], "seen": []}
+    imp.start_incident(gh, st, "power-hpfc", issue)
+    dep_e, main_e = st["pending"]
+    assert dep_e["kind"] == "companion" and main_e["after"] == [dep_e["url"]] and main_e["relaunch_repo"] == "power-hpfc"
+    gh.prs[("pricer", 41)] = {"merged": False, "state": "open", "mergeable": True, "head": {"sha": "d1"},
+                              "title": "fix"}
+    gh.prs[("power-hpfc", 42)] = {"merged": False, "state": "open", "mergeable": True, "head": {"sha": "p1"},
+                                  "title": "fix"}
+    gh.checks["d1"] = [{"status": "in_progress", "conclusion": None}]
+    gh.checks["p1"] = [{"status": "completed", "conclusion": "success"}]
+    imp.advance_pending(gh, st, True)
+    assert gh.merged == [], "rien n'est mergé tant que la PR liée attend sa CI"
+    gh.checks["d1"] = [{"status": "completed", "conclusion": "success"}]
+    gh.runs["power-hpfc"] = [{"id": 5, "status": "completed", "conclusion": "failure", "name": "Santé"}]
+    imp.relaunch_repaired = lambda g, e: None
+    imp.advance_pending(gh, st, True)
+    assert gh.merged == [("pricer", 41)] and issue["state"] == "open", "liée mergée, incident ouvert"
+    assert main_e["after"] == [], "la principale ne l'attend plus"
+    assert any("/runs/5/rerun-failed-jobs" in k for k in gh.comments_db if isinstance(k, str)), \
+        "CI de la principale relancée sur le code à jour"
+    imp.advance_pending(gh, st, True)
+    assert gh.merged[-1] == ("power-hpfc", 42) and issue["state"] == "closed"
+
+    # PR liée en échec : la principale est renvoyée (une reprise de zéro, comme tout incident)
+    st = {"pending": [], "watch": [], "log": [], "seen": []}
+    issue.update(state="open", labels=[{"name": "à-développer"}])
+    imp.start_incident(gh, st, "power-hpfc", issue)
+    dep_e, main_e = st["pending"]
+    gh.prs[("pricer", 41)]["state"] = "closed"
+    imp.advance_pending(gh, st, True)
+    assert st["pending"] == [] and "à-développer" in labels(issue), "principale renvoyée, incident repris"
+    print("OK 33 correction dans un dépôt lié : PR liée mergée d'abord, puis la principale (CI relancée)")
+
+
 if __name__ == "__main__":
     main()
     test_alert_install()
@@ -969,4 +1117,6 @@ if __name__ == "__main__":
     test_error_excerpt()
     test_retry_after_max_turns()
     test_relaunch_after_incident()
+    test_related_repos()
+    test_cross_repo_fix()
     print("\nTous les tests passent.")
