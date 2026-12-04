@@ -1,31 +1,5 @@
 {
-  "pending": [
-    {
-      "target": "power-hpfc",
-      "number": 30,
-      "url": "https://github.com/menckley/power-hpfc/pull/30",
-      "branch": "agent/incident-29",
-      "title": "🚑 « Fraîcheur de l'archive » en échec sur power-hpfc",
-      "issue_repo": "power-hpfc",
-      "issue": 29,
-      "security": false,
-      "opened": "2026-12-04T08:28:26+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": "",
-      "kind": "incident",
-      "relaunch": [
-        {
-          "id": 422439255,
-          "name": "Fraîcheur de l'archive"
-        },
-        {
-          "id": 377787523,
-          "name": "HPFC quotidienne"
-        }
-      ]
-    }
-  ],
+  "pending": [],
   "watch": [
     {
       "target": "settlements-eex",
@@ -35,6 +9,16 @@
       "title": "Bump charset-normalizer from 3.5.2 to 3.5.3",
       "issue_repo": null,
       "issue": null,
+      "security": false
+    },
+    {
+      "target": "power-hpfc",
+      "sha": "ac0d477851a5ee47807386defe6ce2733ebf431f",
+      "merged": "2026-12-04T08:36:02+00:00",
+      "pr": "https://github.com/menckley/power-hpfc/pull/30",
+      "title": "🚑 « Fraîcheur de l'archive » en échec sur power-hpfc",
+      "issue_repo": "power-hpfc",
+      "issue": 29,
       "security": false
     }
   ],
@@ -821,6 +805,24 @@
       "title": "Bump charset-normalizer from 3.5.2 to 3.5.3",
       "pr": "https://github.com/menckley/settlements-eex/pull/12",
       "repo": "settlements-eex"
+    },
+    {
+      "type": "merged",
+      "at": "2026-12-04T08:36:02+00:00",
+      "reported": false,
+      "title": "🚑 « Fraîcheur de l'archive » en échec sur power-hpfc",
+      "pr": "https://github.com/menckley/power-hpfc/pull/30",
+      "issue": "https://github.com/menckley/power-hpfc/issues/29",
+      "security": false,
+      "repo": "power-hpfc"
+    },
+    {
+      "type": "clarify",
+      "at": "2026-12-04T08:37:09+00:00",
+      "reported": false,
+      "title": "🚑 « Fraîcheur de l'archive » en échec sur power-hpfc",
+      "issue": "https://github.com/menckley/power-hpfc/issues/31",
+      "security": false
     }
   ],
   "last_bilan": "2026-12-02T11:13:28+00:00",
