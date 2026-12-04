@@ -822,6 +822,14 @@
       "pr": "https://github.com/menckley/bot-stage/pull/33",
       "repo": "bot-stage",
       "security": false
+    },
+    {
+      "type": "clarify",
+      "at": "2026-12-04T22:24:47+00:00",
+      "reported": false,
+      "title": "🚑 « Santé de l'application » en échec sur power-hpfc",
+      "issue": "https://github.com/menckley/power-hpfc/issues/32",
+      "security": false
     }
   ],
   "last_bilan": "2026-12-04T08:37:30+00:00",
