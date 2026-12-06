@@ -3,16 +3,6 @@
   "watch": [
     {
       "target": "power-hpfc",
-      "sha": "ac0d477851a5ee47807386defe6ce2733ebf431f",
-      "merged": "2026-12-04T08:36:02+00:00",
-      "pr": "https://github.com/menckley/power-hpfc/pull/30",
-      "title": "🚑 « Fraîcheur de l'archive » en échec sur power-hpfc",
-      "issue_repo": "power-hpfc",
-      "issue": 29,
-      "security": false
-    },
-    {
-      "target": "power-hpfc",
       "sha": "d1d59e013731fbd782f9889878376fbac3400d48",
       "merged": "2026-12-04T23:32:41+00:00",
       "pr": "https://github.com/menckley/power-hpfc/pull/28",
