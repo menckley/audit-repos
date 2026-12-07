@@ -1,17 +1,6 @@
 {
   "pending": [],
-  "watch": [
-    {
-      "target": "power-hpfc",
-      "sha": "d1d59e013731fbd782f9889878376fbac3400d48",
-      "merged": "2026-12-04T23:32:41+00:00",
-      "pr": "https://github.com/menckley/power-hpfc/pull/28",
-      "title": "build(deps): bump the dependances-python group with 4 updates",
-      "issue_repo": null,
-      "issue": null,
-      "security": false
-    }
-  ],
+  "watch": [],
   "log": [
     {
       "type": "clarify",
