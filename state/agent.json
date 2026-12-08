@@ -827,9 +827,17 @@
       "title": "build(deps): bump the dependances-python group with 4 updates",
       "pr": "https://github.com/menckley/power-hpfc/pull/28",
       "repo": "power-hpfc"
+    },
+    {
+      "type": "dependabot_major",
+      "at": "2026-12-08T03:00:25+00:00",
+      "reported": true,
+      "title": "Update pandas requirement from <4,>=3.1.1 to >=3.1.2,<4",
+      "pr": "https://github.com/menckley/pricer/pull/25",
+      "repo": "pricer"
     }
   ],
-  "last_bilan": "2026-12-05T16:59:16+00:00",
+  "last_bilan": "2026-12-08T03:00:37+00:00",
   "seen": [
     "major:settlements-eex#4",
     "major:power-hpfc#9",
@@ -841,6 +849,7 @@
     "depfix:power-hpfc#22",
     "major:pricer#22",
     "major:power-hpfc#28",
-    "depfix:power-hpfc#28"
+    "depfix:power-hpfc#28",
+    "major:pricer#25"
   ]
 }
