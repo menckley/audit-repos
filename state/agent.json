@@ -1,6 +1,17 @@
 {
   "pending": [],
-  "watch": [],
+  "watch": [
+    {
+      "target": "settlements-eex",
+      "sha": "a6acf937acc2d1e376501623c3560701ed4b18ff",
+      "merged": "2026-12-09T12:40:31+00:00",
+      "pr": "https://github.com/menckley/settlements-eex/pull/13",
+      "title": "Bump idna from 3.20 to 3.21",
+      "issue_repo": null,
+      "issue": null,
+      "security": false
+    }
+  ],
   "log": [
     {
       "type": "clarify",
@@ -835,9 +846,17 @@
       "title": "Update pandas requirement from <4,>=3.1.1 to >=3.1.2,<4",
       "pr": "https://github.com/menckley/pricer/pull/25",
       "repo": "pricer"
+    },
+    {
+      "type": "dependabot_merged",
+      "at": "2026-12-09T12:40:32+00:00",
+      "reported": true,
+      "title": "Bump idna from 3.20 to 3.21",
+      "pr": "https://github.com/menckley/settlements-eex/pull/13",
+      "repo": "settlements-eex"
     }
   ],
-  "last_bilan": "2026-12-08T03:00:37+00:00",
+  "last_bilan": "2026-12-09T12:40:46+00:00",
   "seen": [
     "major:settlements-eex#4",
     "major:power-hpfc#9",
@@ -850,6 +869,7 @@
     "major:pricer#22",
     "major:power-hpfc#28",
     "depfix:power-hpfc#28",
-    "major:pricer#25"
+    "major:pricer#25",
+    "depfix:power-hpfc#34"
   ]
 }
