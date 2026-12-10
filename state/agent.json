@@ -1,5 +1,29 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "target": "power-hpfc",
+      "number": 36,
+      "url": "https://github.com/menckley/power-hpfc/pull/36",
+      "branch": "agent/incident-35",
+      "title": "🚑 « HPFC quotidienne » en échec sur power-hpfc",
+      "issue_repo": "power-hpfc",
+      "issue": 35,
+      "security": false,
+      "opened": "2026-12-10T19:01:24+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": "",
+      "kind": "incident",
+      "relaunch": [
+        {
+          "id": 377787523,
+          "name": "HPFC quotidienne"
+        }
+      ],
+      "relaunch_repo": "power-hpfc",
+      "after": []
+    }
+  ],
   "watch": [
     {
       "target": "settlements-eex",
