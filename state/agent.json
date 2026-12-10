@@ -1,29 +1,5 @@
 {
-  "pending": [
-    {
-      "target": "power-hpfc",
-      "number": 36,
-      "url": "https://github.com/menckley/power-hpfc/pull/36",
-      "branch": "agent/incident-35",
-      "title": "🚑 « HPFC quotidienne » en échec sur power-hpfc",
-      "issue_repo": "power-hpfc",
-      "issue": 35,
-      "security": false,
-      "opened": "2026-12-10T19:01:24+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": "",
-      "kind": "incident",
-      "relaunch": [
-        {
-          "id": 377787523,
-          "name": "HPFC quotidienne"
-        }
-      ],
-      "relaunch_repo": "power-hpfc",
-      "after": []
-    }
-  ],
+  "pending": [],
   "watch": [
     {
       "target": "settlements-eex",
@@ -53,6 +29,16 @@
       "title": "Bump pandas from 3.1.1 to 3.1.2",
       "issue_repo": null,
       "issue": null,
+      "security": false
+    },
+    {
+      "target": "power-hpfc",
+      "sha": "f732a77ae89013f3bf86bc4ae519d4a08bd0e032",
+      "merged": "2026-12-10T19:17:28+00:00",
+      "pr": "https://github.com/menckley/power-hpfc/pull/36",
+      "title": "🚑 « HPFC quotidienne » en échec sur power-hpfc",
+      "issue_repo": "power-hpfc",
+      "issue": 35,
       "security": false
     }
   ],
@@ -914,9 +900,19 @@
       "title": "Bump pandas from 3.1.1 to 3.1.2",
       "pr": "https://github.com/menckley/settlements-eex/pull/14",
       "repo": "settlements-eex"
+    },
+    {
+      "type": "merged",
+      "at": "2026-12-10T19:17:28+00:00",
+      "reported": true,
+      "title": "🚑 « HPFC quotidienne » en échec sur power-hpfc",
+      "pr": "https://github.com/menckley/power-hpfc/pull/36",
+      "issue": "https://github.com/menckley/power-hpfc/issues/35",
+      "security": false,
+      "repo": "power-hpfc"
     }
   ],
-  "last_bilan": "2026-12-10T03:45:01+00:00",
+  "last_bilan": "2026-12-10T19:17:50+00:00",
   "seen": [
     "major:settlements-eex#4",
     "major:power-hpfc#9",
