@@ -58,16 +58,6 @@
       "issue_repo": null,
       "issue": null,
       "security": false
-    },
-    {
-      "target": "power-hpfc",
-      "sha": "f732a77ae89013f3bf86bc4ae519d4a08bd0e032",
-      "merged": "2026-12-10T19:17:28+00:00",
-      "pr": "https://github.com/menckley/power-hpfc/pull/36",
-      "title": "🚑 « HPFC quotidienne » en échec sur power-hpfc",
-      "issue_repo": "power-hpfc",
-      "issue": 35,
-      "security": false
     }
   ],
   "log": [
@@ -938,6 +928,16 @@
       "issue": "https://github.com/menckley/power-hpfc/issues/35",
       "security": false,
       "repo": "power-hpfc"
+    },
+    {
+      "type": "reverted",
+      "at": "2026-12-11T09:43:51+00:00",
+      "reported": false,
+      "title": "🚑 « HPFC quotidienne » en échec sur power-hpfc",
+      "pr": "https://github.com/menckley/power-hpfc/pull/36",
+      "repo": "power-hpfc",
+      "security": false,
+      "detail": "annulé par le Réparateur : un workflow échouait depuis ce merge"
     }
   ],
   "last_bilan": "2026-12-10T19:17:50+00:00",
