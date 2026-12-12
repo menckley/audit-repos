@@ -2,36 +2,6 @@
   "pending": [],
   "watch": [
     {
-      "target": "settlements-eex",
-      "sha": "a6acf937acc2d1e376501623c3560701ed4b18ff",
-      "merged": "2026-12-09T12:40:31+00:00",
-      "pr": "https://github.com/menckley/settlements-eex/pull/13",
-      "title": "Bump idna from 3.20 to 3.21",
-      "issue_repo": null,
-      "issue": null,
-      "security": false
-    },
-    {
-      "target": "power-hpfc",
-      "sha": "ef5228db70c5f86122196d5859f3a8e717f85667",
-      "merged": "2026-12-09T12:47:16+00:00",
-      "pr": "https://github.com/menckley/power-hpfc/pull/34",
-      "title": "build(deps): bump the dependances-python group with 6 updates",
-      "issue_repo": null,
-      "issue": null,
-      "security": false
-    },
-    {
-      "target": "settlements-eex",
-      "sha": "a1d425e01f9a900455524f99c97c785e633205f8",
-      "merged": "2026-12-09T12:47:22+00:00",
-      "pr": "https://github.com/menckley/settlements-eex/pull/14",
-      "title": "Bump pandas from 3.1.1 to 3.1.2",
-      "issue_repo": null,
-      "issue": null,
-      "security": false
-    },
-    {
       "target": "power-hpfc",
       "sha": "dfca038a4cfbde17aada477fa3467cd3031faf9a",
       "merged": "2026-12-11T09:56:02+00:00",
