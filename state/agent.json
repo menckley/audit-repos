@@ -1,17 +1,6 @@
 {
   "pending": [],
-  "watch": [
-    {
-      "target": "power-hpfc",
-      "sha": "dfca038a4cfbde17aada477fa3467cd3031faf9a",
-      "merged": "2026-12-11T09:56:02+00:00",
-      "pr": "https://github.com/menckley/power-hpfc/pull/39",
-      "title": "🚑 « HPFC quotidienne » en échec sur power-hpfc",
-      "issue_repo": "power-hpfc",
-      "issue": 37,
-      "security": false
-    }
-  ],
+  "watch": [],
   "log": [
     {
       "type": "clarify",
