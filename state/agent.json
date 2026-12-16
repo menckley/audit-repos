@@ -924,6 +924,7 @@
     "major:power-hpfc#28",
     "depfix:power-hpfc#28",
     "major:pricer#25",
-    "depfix:power-hpfc#34"
+    "depfix:power-hpfc#34",
+    "depfix:power-hpfc#40"
   ]
 }
