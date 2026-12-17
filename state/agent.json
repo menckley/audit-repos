@@ -2,16 +2,6 @@
   "pending": [],
   "watch": [
     {
-      "target": "pricer",
-      "sha": "4d4953f9ad564000ec66fe09838ef924749ea00f",
-      "merged": "2026-12-15T08:28:34+00:00",
-      "pr": "https://github.com/menckley/pricer/pull/26",
-      "title": "Update ruff requirement from >=0.17.6 to >=0.17.7",
-      "issue_repo": null,
-      "issue": null,
-      "security": false
-    },
-    {
       "target": "power-hpfc",
       "sha": "cd3d9893594b9ffa22d2191c43b9a487f7f04f0c",
       "merged": "2026-12-16T04:02:28+00:00",
