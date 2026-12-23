@@ -10,6 +10,16 @@
       "issue_repo": null,
       "issue": null,
       "security": false
+    },
+    {
+      "target": "settlements-eex",
+      "sha": "1d59dba9d07ea6b545ed7740a3cb9c1089086cbd",
+      "merged": "2026-12-23T12:44:16+00:00",
+      "pr": "https://github.com/menckley/settlements-eex/pull/17",
+      "title": "Bump ruff from 0.17.7 to 0.17.8",
+      "issue_repo": null,
+      "issue": null,
+      "security": false
     }
   ],
   "log": [
@@ -956,6 +966,14 @@
       "title": "build(deps): bump the dependances-python group with 9 updates",
       "pr": "https://github.com/menckley/power-hpfc/pull/41",
       "repo": "power-hpfc"
+    },
+    {
+      "type": "dependabot_merged",
+      "at": "2026-12-23T12:44:17+00:00",
+      "reported": false,
+      "title": "Bump ruff from 0.17.7 to 0.17.8",
+      "pr": "https://github.com/menckley/settlements-eex/pull/17",
+      "repo": "settlements-eex"
     }
   ],
   "last_bilan": "2026-12-23T05:42:12+00:00",
