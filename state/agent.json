@@ -20,6 +20,16 @@
       "issue_repo": null,
       "issue": null,
       "security": false
+    },
+    {
+      "target": "settlements-eex",
+      "sha": "87af631edbf371c1d437fc64ca2dc889aba7b864",
+      "merged": "2026-12-23T19:22:22+00:00",
+      "pr": "https://github.com/menckley/settlements-eex/pull/18",
+      "title": "Bump urllib3 from 2.8.0 to 2.8.1",
+      "issue_repo": null,
+      "issue": null,
+      "security": false
     }
   ],
   "log": [
@@ -970,13 +980,21 @@
     {
       "type": "dependabot_merged",
       "at": "2026-12-23T12:44:17+00:00",
-      "reported": false,
+      "reported": true,
       "title": "Bump ruff from 0.17.7 to 0.17.8",
       "pr": "https://github.com/menckley/settlements-eex/pull/17",
       "repo": "settlements-eex"
+    },
+    {
+      "type": "dependabot_merged",
+      "at": "2026-12-23T19:22:23+00:00",
+      "reported": true,
+      "title": "Bump urllib3 from 2.8.0 to 2.8.1",
+      "pr": "https://github.com/menckley/settlements-eex/pull/18",
+      "repo": "settlements-eex"
     }
   ],
-  "last_bilan": "2026-12-23T05:42:12+00:00",
+  "last_bilan": "2026-12-23T19:22:38+00:00",
   "seen": [
     "major:settlements-eex#4",
     "major:power-hpfc#9",
