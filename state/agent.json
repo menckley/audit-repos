@@ -2,16 +2,6 @@
   "pending": [],
   "watch": [
     {
-      "target": "pricer",
-      "sha": "28112a3bbe5c94672eeed162dc500ea1e90a071b",
-      "merged": "2026-12-22T04:19:32+00:00",
-      "pr": "https://github.com/menckley/pricer/pull/27",
-      "title": "Update ruff requirement from >=0.17.7 to >=0.17.8",
-      "issue_repo": null,
-      "issue": null,
-      "security": false
-    },
-    {
       "target": "settlements-eex",
       "sha": "1d59dba9d07ea6b545ed7740a3cb9c1089086cbd",
       "merged": "2026-12-23T12:44:16+00:00",
