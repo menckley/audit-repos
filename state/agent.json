@@ -1,17 +1,6 @@
 {
   "pending": [],
-  "watch": [
-    {
-      "target": "settlements-eex",
-      "sha": "87af631edbf371c1d437fc64ca2dc889aba7b864",
-      "merged": "2026-12-23T19:22:22+00:00",
-      "pr": "https://github.com/menckley/settlements-eex/pull/18",
-      "title": "Bump urllib3 from 2.8.0 to 2.8.1",
-      "issue_repo": null,
-      "issue": null,
-      "security": false
-    }
-  ],
+  "watch": [],
   "log": [
     {
       "type": "clarify",
