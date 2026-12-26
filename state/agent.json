@@ -1,5 +1,29 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "target": "power-hpfc",
+      "number": 43,
+      "url": "https://github.com/menckley/power-hpfc/pull/43",
+      "branch": "agent/incident-42",
+      "title": "🚑 « Fraîcheur de l'archive » en échec sur power-hpfc",
+      "issue_repo": "power-hpfc",
+      "issue": 42,
+      "security": false,
+      "opened": "2026-12-26T19:47:19+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": "",
+      "kind": "incident",
+      "relaunch": [
+        {
+          "id": 422439255,
+          "name": "Fraîcheur de l'archive"
+        }
+      ],
+      "relaunch_repo": "power-hpfc",
+      "after": []
+    }
+  ],
   "watch": [],
   "log": [
     {
