@@ -1,29 +1,5 @@
 {
-  "pending": [
-    {
-      "target": "power-hpfc",
-      "number": 43,
-      "url": "https://github.com/menckley/power-hpfc/pull/43",
-      "branch": "agent/incident-42",
-      "title": "🚑 « Fraîcheur de l'archive » en échec sur power-hpfc",
-      "issue_repo": "power-hpfc",
-      "issue": 42,
-      "security": false,
-      "opened": "2026-12-26T19:58:05+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": "",
-      "kind": "incident",
-      "relaunch": [
-        {
-          "id": 422439255,
-          "name": "Fraîcheur de l'archive"
-        }
-      ],
-      "relaunch_repo": "power-hpfc",
-      "after": []
-    }
-  ],
+  "pending": [],
   "watch": [],
   "log": [
     {
@@ -985,9 +961,19 @@
       "title": "Bump urllib3 from 2.8.0 to 2.8.1",
       "pr": "https://github.com/menckley/settlements-eex/pull/18",
       "repo": "settlements-eex"
+    },
+    {
+      "type": "review",
+      "at": "2026-12-26T20:06:03+00:00",
+      "reported": true,
+      "title": "🚑 « Fraîcheur de l'archive » en échec sur power-hpfc",
+      "pr": "https://github.com/menckley/power-hpfc/pull/43",
+      "issue": "https://github.com/menckley/power-hpfc/issues/42",
+      "security": false,
+      "detail": "la CI est rouge et je n'ai pas trouvé de correction sûre."
     }
   ],
-  "last_bilan": "2026-12-23T19:22:38+00:00",
+  "last_bilan": "2026-12-26T20:06:16+00:00",
   "seen": [
     "major:settlements-eex#4",
     "major:power-hpfc#9",
