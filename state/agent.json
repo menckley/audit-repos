@@ -9,7 +9,7 @@
       "issue_repo": "power-hpfc",
       "issue": 42,
       "security": false,
-      "opened": "2026-12-26T19:47:19+00:00",
+      "opened": "2026-12-26T19:58:05+00:00",
       "fix_attempted": false,
       "branch_updated": false,
       "human": "",
@@ -1004,6 +1004,7 @@
     "depfix:power-hpfc#34",
     "depfix:power-hpfc#40",
     "major:pricer#28",
-    "major:power-hpfc#41"
+    "major:power-hpfc#41",
+    "incident-retry:power-hpfc#42"
   ]
 }
