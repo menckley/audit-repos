@@ -990,9 +990,18 @@
       "title": "Update pyarrow requirement from <27,>=26.0.1 to >=27.0.0,<28",
       "pr": "https://github.com/menckley/pricer/pull/29",
       "repo": "pricer"
+    },
+    {
+      "type": "merged",
+      "at": "2026-12-29T18:13:00+00:00",
+      "reported": true,
+      "title": "[bot-offers-anna] Alerte du Réparateur installée",
+      "pr": "https://github.com/menckley/bot-offers-anna/pull/178",
+      "repo": "bot-offers-anna",
+      "security": false
     }
   ],
-  "last_bilan": "2026-12-29T02:35:27+00:00",
+  "last_bilan": "2026-12-29T18:13:16+00:00",
   "seen": [
     "major:settlements-eex#4",
     "major:power-hpfc#9",
