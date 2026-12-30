@@ -999,6 +999,14 @@
       "pr": "https://github.com/menckley/bot-offers-anna/pull/178",
       "repo": "bot-offers-anna",
       "security": false
+    },
+    {
+      "type": "dependabot_major",
+      "at": "2026-12-30T03:48:37+00:00",
+      "reported": false,
+      "title": "build(deps): bump the dependances-python group across 1 directory with 12 updates",
+      "pr": "https://github.com/menckley/power-hpfc/pull/44",
+      "repo": "power-hpfc"
     }
   ],
   "last_bilan": "2026-12-29T18:13:16+00:00",
@@ -1019,6 +1027,7 @@
     "depfix:power-hpfc#40",
     "major:pricer#28",
     "major:power-hpfc#41",
-    "incident-retry:power-hpfc#42"
+    "incident-retry:power-hpfc#42",
+    "major:power-hpfc#44"
   ]
 }
