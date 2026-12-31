@@ -1,17 +1,6 @@
 {
   "pending": [],
-  "watch": [
-    {
-      "target": "pricer",
-      "sha": "566aa61334e7efa72a855af46b53d6f110341c6b",
-      "merged": "2026-12-29T02:35:15+00:00",
-      "pr": "https://github.com/menckley/pricer/pull/29",
-      "title": "Update pyarrow requirement from <27,>=26.0.1 to >=27.0.0,<28",
-      "issue_repo": null,
-      "issue": null,
-      "security": false
-    }
-  ],
+  "watch": [],
   "log": [
     {
       "type": "clarify",
