@@ -27,6 +27,20 @@
       "fix_attempted": false,
       "branch_updated": false,
       "human": ""
+    },
+    {
+      "target": "power-hpfc",
+      "number": 47,
+      "url": "https://github.com/menckley/power-hpfc/pull/47",
+      "branch": "agent/notice-perimee-run-quotidien",
+      "title": "[power-hpfc] La notice décrit un run quotidien et une calibration qui ne correspondent plus au code",
+      "issue_repo": "audit-repos",
+      "issue": 110,
+      "security": false,
+      "opened": "2027-01-01T18:21:14+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": ""
     }
   ],
   "watch": [
