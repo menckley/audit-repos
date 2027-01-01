@@ -1,63 +1,62 @@
 {
   "pending": [
     {
+      "target": "power-hpfc",
+      "number": 45,
+      "url": "https://github.com/menckley/power-hpfc/pull/45",
+      "branch": "agent/pip-audit-pillow-bloque-ci",
+      "title": "[power-hpfc] La CI va échouer sur pillow 13.0.0 (CVE-2026-137940), sans version corrigée installable",
+      "issue_repo": "audit-repos",
+      "issue": 105,
+      "security": false,
+      "opened": "2027-01-01T18:18:13+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": ""
+    }
+  ],
+  "watch": [
+    {
       "target": "pricer",
-      "number": 30,
-      "url": "https://github.com/menckley/pricer/pull/30",
-      "branch": "agent/journal-app-ecrit-dans-depot-public",
+      "sha": "d7378cd11ea9f50612402efb915b46f44457b2a9",
+      "merged": "2027-01-01T18:16:03+00:00",
+      "pr": "https://github.com/menckley/pricer/pull/30",
       "title": "Correctif de sécurité",
       "issue_repo": "audit-securite",
       "issue": 9,
-      "security": true,
-      "opened": "2027-01-01T18:05:30+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": "Voir l'issue privée."
+      "security": true
     },
     {
       "target": "menckleys-projects",
-      "number": 8,
-      "url": "https://github.com/menckley/menckleys-projects/pull/8",
-      "branch": "agent/tests-monte-carlo-q-et-notebook",
+      "sha": "b79766ab45e55f8ee7ed21ba263bf4d9eaf7a7a6",
+      "merged": "2027-01-01T18:16:09+00:00",
+      "pr": "https://github.com/menckley/menckleys-projects/pull/8",
       "title": "[menckleys-projects] Tester réellement `monte_carlo` avec q≠0 et exécuter le code du notebook en CI",
       "issue_repo": "audit-repos",
       "issue": 95,
-      "security": false,
-      "opened": "2027-01-01T18:06:40+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": ""
+      "security": false
     },
     {
       "target": "menckleys-projects",
-      "number": 9,
-      "url": "https://github.com/menckley/menckleys-projects/pull/9",
-      "branch": "agent/ruff-non-epingle-en-ci",
+      "sha": "6cc45360e53128ece2eb17e90941104bb05588d8",
+      "merged": "2027-01-01T18:16:20+00:00",
+      "pr": "https://github.com/menckley/menckleys-projects/pull/9",
       "title": "[menckleys-projects] Épingler la version de ruff pour qu'une nouvelle release ne fasse pas échouer `main`",
       "issue_repo": "audit-repos",
       "issue": 96,
-      "security": false,
-      "opened": "2027-01-01T18:07:23+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": ""
+      "security": false
     },
     {
       "target": "newsletter",
-      "number": 17,
-      "url": "https://github.com/menckley/newsletter/pull/17",
-      "branch": "agent/readme-verification-inactive-en-production",
+      "sha": "2665c1883fb5b6aa1520181dc3bf934d6cee3cc1",
+      "merged": "2027-01-01T18:16:27+00:00",
+      "pr": "https://github.com/menckley/newsletter/pull/17",
       "title": "[newsletter] README : la passe de vérification annoncée ne tourne pas en production",
       "issue_repo": "audit-repos",
       "issue": 100,
-      "security": false,
-      "opened": "2027-01-01T18:09:15+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": "Décider s'il faut activer VERIFICATION en production."
+      "security": false
     }
   ],
-  "watch": [],
   "log": [
     {
       "type": "clarify",
@@ -1062,6 +1061,64 @@
       "issue": "https://github.com/menckley/audit-repos/issues/98",
       "security": false,
       "detail": "BLOQUÉ, aucun commit : écriture de `vanillaoption.ipynb` non autorisée\n\n## Contexte\n\nLa tâche est claire et le constat est confirmé : la cellule binomiale passe `N` au lieu de `n_steps`, et les deux titres annoncent « With no dividends ».\n\nLes quatre modifications du notebook (via `NotebookEdit`) on\n[… tronqué, 1505 caractères de plus]"
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:16:03+00:00",
+      "reported": false,
+      "title": "Correctif de sécurité",
+      "pr": "https://github.com/menckley/pricer/pull/30",
+      "issue": "https://github.com/menckley/audit-securite/issues/9",
+      "security": true,
+      "repo": "pricer"
+    },
+    {
+      "type": "human",
+      "at": "2027-01-01T18:16:03+00:00",
+      "reported": false,
+      "title": "Correctif de sécurité",
+      "issue": "https://github.com/menckley/audit-securite/issues/9",
+      "security": true,
+      "detail": "Voir l'issue privée."
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:16:09+00:00",
+      "reported": false,
+      "title": "[menckleys-projects] Tester réellement `monte_carlo` avec q≠0 et exécuter le code du notebook en CI",
+      "pr": "https://github.com/menckley/menckleys-projects/pull/8",
+      "issue": "https://github.com/menckley/audit-repos/issues/95",
+      "security": false,
+      "repo": "menckleys-projects"
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:16:20+00:00",
+      "reported": false,
+      "title": "[menckleys-projects] Épingler la version de ruff pour qu'une nouvelle release ne fasse pas échouer `main`",
+      "pr": "https://github.com/menckley/menckleys-projects/pull/9",
+      "issue": "https://github.com/menckley/audit-repos/issues/96",
+      "security": false,
+      "repo": "menckleys-projects"
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:16:27+00:00",
+      "reported": false,
+      "title": "[newsletter] README : la passe de vérification annoncée ne tourne pas en production",
+      "pr": "https://github.com/menckley/newsletter/pull/17",
+      "issue": "https://github.com/menckley/audit-repos/issues/100",
+      "security": false,
+      "repo": "newsletter"
+    },
+    {
+      "type": "human",
+      "at": "2027-01-01T18:16:27+00:00",
+      "reported": false,
+      "title": "[newsletter] README : la passe de vérification annoncée ne tourne pas en production",
+      "issue": "https://github.com/menckley/audit-repos/issues/100",
+      "security": false,
+      "detail": "Décider s'il faut activer VERIFICATION en production."
     }
   ],
   "last_bilan": "2026-12-30T11:43:03+00:00",
