@@ -1039,6 +1039,15 @@
       "title": "build(deps): bump the dependances-python group across 1 directory with 12 updates",
       "pr": "https://github.com/menckley/power-hpfc/pull/44",
       "repo": "power-hpfc"
+    },
+    {
+      "type": "clarify",
+      "at": "2027-01-01T18:08:24+00:00",
+      "reported": false,
+      "title": "[menckleys-projects] Notebook : `n_steps` est ignoré par l'arbre binomial et des titres sont périmés",
+      "issue": "https://github.com/menckley/audit-repos/issues/98",
+      "security": false,
+      "detail": "BLOQUÉ, aucun commit : écriture de `vanillaoption.ipynb` non autorisée\n\n## Contexte\n\nLa tâche est claire et le constat est confirmé : la cellule binomiale passe `N` au lieu de `n_steps`, et les deux titres annoncent « With no dividends ».\n\nLes quatre modifications du notebook (via `NotebookEdit`) on\n[… tronqué, 1505 caractères de plus]"
     }
   ],
   "last_bilan": "2026-12-30T11:43:03+00:00",
