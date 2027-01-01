@@ -1,0 +1,81 @@
+{
+  "month": "2027-01",
+  "repos": {
+    "menckleys-projects": {
+      "status": "done",
+      "attempts": 0,
+      "deferred": [],
+      "created": [
+        {
+          "repo": "audit-repos",
+          "number": 95,
+          "url": "https://github.com/menckley/audit-repos/issues/95",
+          "title": "Tester réellement `monte_carlo` avec q≠0 et exécuter le code du notebook en CI",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "moyenne",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 96,
+          "url": "https://github.com/menckley/audit-repos/issues/96",
+          "title": "Épingler la version de ruff pour qu'une nouvelle release ne fasse pas échouer `main`",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "moyenne",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 97,
+          "url": "https://github.com/menckley/audit-repos/issues/97",
+          "title": "Ajouter l'arbre de Leisen-Reimer, plus précis que CRR avec beaucoup moins de pas",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "moyenne",
+          "effort": "S"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 98,
+          "url": "https://github.com/menckley/audit-repos/issues/98",
+          "title": "Notebook : `n_steps` est ignoré par l'arbre binomial et des titres sont périmés",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "basse",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 99,
+          "url": "https://github.com/menckley/audit-repos/issues/99",
+          "title": "Relever `requires-python` : 3.10 est en fin de vie et n'est pas testé",
+          "categorie": "maintenance",
+          "auto": false,
+          "priorite": "basse",
+          "effort": "XS"
+        }
+      ],
+      "at": "2027-01-01T09:54:32+00:00"
+    },
+    "newsletter": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "power-hpfc": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "pricer": {
+      "status": "pending",
+      "attempts": 0
+    },
+    "settlements-eex": {
+      "status": "pending",
+      "attempts": 0
+    }
+  },
+  "recap_issue": null,
+  "started": "2027-01-01T09:52:30+00:00"
+}
