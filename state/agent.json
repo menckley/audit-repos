@@ -41,6 +41,20 @@
       "fix_attempted": false,
       "branch_updated": false,
       "human": ""
+    },
+    {
+      "target": "pricer",
+      "number": 31,
+      "url": "https://github.com/menckley/pricer/pull/31",
+      "branch": "agent/csv-horodatage-sans-fuseau-accepte",
+      "title": "[pricer] Un profil CSV sans fuseau est lu en UTC sans erreur et décale la livraison de 1 à 2 heures",
+      "issue_repo": "audit-repos",
+      "issue": 111,
+      "security": false,
+      "opened": "2027-01-01T18:24:13+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": ""
     }
   ],
   "watch": [
