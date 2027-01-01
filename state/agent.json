@@ -41,6 +41,20 @@
       "fix_attempted": false,
       "branch_updated": false,
       "human": ""
+    },
+    {
+      "target": "newsletter",
+      "number": 17,
+      "url": "https://github.com/menckley/newsletter/pull/17",
+      "branch": "agent/readme-verification-inactive-en-production",
+      "title": "[newsletter] README : la passe de vérification annoncée ne tourne pas en production",
+      "issue_repo": "audit-repos",
+      "issue": 100,
+      "security": false,
+      "opened": "2027-01-01T18:09:15+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": "Décider s'il faut activer VERIFICATION en production."
     }
   ],
   "watch": [],
