@@ -27,6 +27,20 @@
       "fix_attempted": false,
       "branch_updated": false,
       "human": ""
+    },
+    {
+      "target": "settlements-eex",
+      "number": 21,
+      "url": "https://github.com/menckley/settlements-eex/pull/21",
+      "branch": "agent/notice-planification-perimee",
+      "title": "[settlements-eex] NOTICE : planification périmée, cron-job.org et garde-fou absents",
+      "issue_repo": "audit-repos",
+      "issue": 122,
+      "security": false,
+      "opened": "2027-01-01T18:41:12+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": "Noter la date d'expiration du jeton GitHub utilisé par cron-job.org et activer l'alerte d'échec de cron-job.org."
     }
   ],
   "watch": [
