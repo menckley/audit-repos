@@ -118,8 +118,72 @@
       "at": "2027-01-01T09:56:31+00:00"
     },
     "power-hpfc": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 0,
+      "deferred": [],
+      "created": [
+        {
+          "repo": "audit-repos",
+          "number": 105,
+          "url": "https://github.com/menckley/audit-repos/issues/105",
+          "title": "La CI va échouer sur pillow 13.0.0 (CVE-2026-137940), sans version corrigée installable",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "haute",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 106,
+          "url": "https://github.com/menckley/audit-repos/issues/106",
+          "title": "Contrôle de fraîcheur : fausses alertes les jours sans publication, et courbe périmée non détectée",
+          "categorie": "maintenance",
+          "auto": false,
+          "priorite": "haute",
+          "effort": "S"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 107,
+          "url": "https://github.com/menckley/audit-repos/issues/107",
+          "title": "Backtest walk-forward de la forme horaire avec score de compétence, sur l'historique spot déjà archivé",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "haute",
+          "effort": "M"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 108,
+          "url": "https://github.com/menckley/audit-repos/issues/108",
+          "title": "Reconstruire une séance passée peut tronquer le fichier mensuel du spot archivé",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "moyenne",
+          "effort": "S"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 109,
+          "url": "https://github.com/menckley/audit-repos/issues/109",
+          "title": "Indicateurs solaire et batteries tirés de la HPFC : spreads TB2/TB4, creux de midi, heures négatives",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "moyenne",
+          "effort": "M"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 110,
+          "url": "https://github.com/menckley/audit-repos/issues/110",
+          "title": "La notice décrit un run quotidien et une calibration qui ne correspondent plus au code",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "basse",
+          "effort": "XS"
+        }
+      ],
+      "at": "2027-01-01T09:59:50+00:00"
     },
     "pricer": {
       "status": "pending",
