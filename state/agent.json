@@ -13,6 +13,20 @@
       "fix_attempted": false,
       "branch_updated": false,
       "human": "Voir l'issue privée."
+    },
+    {
+      "target": "menckleys-projects",
+      "number": 8,
+      "url": "https://github.com/menckley/menckleys-projects/pull/8",
+      "branch": "agent/tests-monte-carlo-q-et-notebook",
+      "title": "[menckleys-projects] Tester réellement `monte_carlo` avec q≠0 et exécuter le code du notebook en CI",
+      "issue_repo": "audit-repos",
+      "issue": 95,
+      "security": false,
+      "opened": "2027-01-01T18:06:40+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": ""
     }
   ],
   "watch": [],
