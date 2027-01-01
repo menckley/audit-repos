@@ -60,8 +60,62 @@
       "at": "2027-01-01T09:54:32+00:00"
     },
     "newsletter": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 0,
+      "deferred": [],
+      "created": [
+        {
+          "repo": "audit-repos",
+          "number": 100,
+          "url": "https://github.com/menckley/audit-repos/issues/100",
+          "title": "README : la passe de vérification annoncée ne tourne pas en production",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "moyenne",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 101,
+          "url": "https://github.com/menckley/audit-repos/issues/101",
+          "title": "Ajouter les communiqués officiels de la Banque d'Angleterre et de la Banque du Japon",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "moyenne",
+          "effort": "S"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 102,
+          "url": "https://github.com/menckley/audit-repos/issues/102",
+          "title": "Signaler pour chaque sujet les points sur lesquels les médias divergent",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "moyenne",
+          "effort": "S"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 103,
+          "url": "https://github.com/menckley/audit-repos/issues/103",
+          "title": "Ajouter un bandeau chiffré : EUR/USD et taux directeurs, puis pétrole",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "basse",
+          "effort": "M"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 104,
+          "url": "https://github.com/menckley/audit-repos/issues/104",
+          "title": "Imposer le format de réponse avec `--json-schema` et réessayer si la réponse est invalide",
+          "categorie": "amelioration",
+          "auto": false,
+          "priorite": "basse",
+          "effort": "S"
+        }
+      ],
+      "at": "2027-01-01T09:56:31+00:00"
     },
     "power-hpfc": {
       "status": "pending",
