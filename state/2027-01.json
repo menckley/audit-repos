@@ -186,8 +186,72 @@
       "at": "2027-01-01T09:59:50+00:00"
     },
     "pricer": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 0,
+      "deferred": [],
+      "created": [
+        {
+          "repo": "audit-securite",
+          "number": 9,
+          "url": "https://github.com/menckley/audit-securite/issues/9",
+          "title": "L'application en ligne envoie toujours le journal (marges, libellés clients) vers le dépôt public",
+          "categorie": "securite",
+          "auto": true,
+          "priorite": "critique",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 111,
+          "url": "https://github.com/menckley/audit-repos/issues/111",
+          "title": "Un profil CSV sans fuseau est lu en UTC sans erreur et décale la livraison de 1 à 2 heures",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "haute",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 112,
+          "url": "https://github.com/menckley/audit-repos/issues/112",
+          "title": "Ajouter le coût du nouveau mécanisme de capacité (en vigueur depuis l'hiver 2026-2027) au prix client",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "haute",
+          "effort": "M"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 113,
+          "url": "https://github.com/menckley/audit-repos/issues/113",
+          "title": "Backtest : les contrats indexés sont rejoués comme des prix fixes et les contrats EEX cotés sont écartés",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "moyenne",
+          "effort": "S"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 114,
+          "url": "https://github.com/menckley/audit-repos/issues/114",
+          "title": "Couvrir avec le nouveau future EEX France « 6-22 » (Extended Peak)",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "moyenne",
+          "effort": "L"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 115,
+          "url": "https://github.com/menckley/audit-repos/issues/115",
+          "title": "Confronter la valorisation batterie aux futures EEX TB2 France (cotés depuis septembre 2026)",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "moyenne",
+          "effort": "M"
+        }
+      ],
+      "at": "2027-01-01T10:02:27+00:00"
     },
     "settlements-eex": {
       "status": "pending",
