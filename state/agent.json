@@ -55,6 +55,20 @@
       "fix_attempted": false,
       "branch_updated": false,
       "human": ""
+    },
+    {
+      "target": "pricer",
+      "number": 32,
+      "url": "https://github.com/menckley/pricer/pull/32",
+      "branch": "agent/backtest-contrats-indexes-rejoues-en-prix-fixe",
+      "title": "[pricer] Backtest : les contrats indexés sont rejoués comme des prix fixes et les contrats EEX cotés sont écartés",
+      "issue_repo": "audit-repos",
+      "issue": 113,
+      "security": false,
+      "opened": "2027-01-01T18:27:14+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": ""
     }
   ],
   "watch": [
