@@ -13,6 +13,20 @@
       "fix_attempted": false,
       "branch_updated": false,
       "human": ""
+    },
+    {
+      "target": "settlements-eex",
+      "number": 20,
+      "url": "https://github.com/menckley/settlements-eex/pull/20",
+      "branch": "agent/go-echeance-janvier-courante-abandonnee",
+      "title": "[settlements-eex] GO : l'échéance de janvier en cours n'est plus collectée alors qu'elle cote jusqu'à fin janvier",
+      "issue_repo": "audit-repos",
+      "issue": 117,
+      "security": false,
+      "opened": "2027-01-01T18:39:50+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": ""
     }
   ],
   "watch": [
