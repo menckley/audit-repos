@@ -1,48 +1,5 @@
 {
-  "pending": [
-    {
-      "target": "settlements-eex",
-      "number": 19,
-      "url": "https://github.com/menckley/settlements-eex/pull/19",
-      "branch": "agent/calendars-power-codes-en-dur",
-      "title": "[settlements-eex] Power France : le Cal-27, entré en livraison, est toujours suivi (années codées en dur)",
-      "issue_repo": "audit-repos",
-      "issue": 116,
-      "security": false,
-      "opened": "2027-01-01T18:38:09+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": ""
-    },
-    {
-      "target": "settlements-eex",
-      "number": 20,
-      "url": "https://github.com/menckley/settlements-eex/pull/20",
-      "branch": "agent/go-echeance-janvier-courante-abandonnee",
-      "title": "[settlements-eex] GO : l'échéance de janvier en cours n'est plus collectée alors qu'elle cote jusqu'à fin janvier",
-      "issue_repo": "audit-repos",
-      "issue": 117,
-      "security": false,
-      "opened": "2027-01-01T18:39:50+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": ""
-    },
-    {
-      "target": "settlements-eex",
-      "number": 21,
-      "url": "https://github.com/menckley/settlements-eex/pull/21",
-      "branch": "agent/notice-planification-perimee",
-      "title": "[settlements-eex] NOTICE : planification périmée, cron-job.org et garde-fou absents",
-      "issue_repo": "audit-repos",
-      "issue": 122,
-      "security": false,
-      "opened": "2027-01-01T18:41:12+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": "Noter la date d'expiration du jeton GitHub utilisé par cron-job.org et activer l'alerte d'échec de cron-job.org."
-    }
-  ],
+  "pending": [],
   "watch": [
     {
       "target": "pricer",
@@ -112,6 +69,36 @@
       "title": "[pricer] Backtest : les contrats indexés sont rejoués comme des prix fixes et les contrats EEX cotés sont écartés",
       "issue_repo": "audit-repos",
       "issue": 113,
+      "security": false
+    },
+    {
+      "target": "settlements-eex",
+      "sha": "b6312832d628eea2c36cb3f27e560fe4eef2e3c2",
+      "merged": "2027-01-01T18:48:01+00:00",
+      "pr": "https://github.com/menckley/settlements-eex/pull/19",
+      "title": "[settlements-eex] Power France : le Cal-27, entré en livraison, est toujours suivi (années codées en dur)",
+      "issue_repo": "audit-repos",
+      "issue": 116,
+      "security": false
+    },
+    {
+      "target": "settlements-eex",
+      "sha": "24866c40ee0e7c92c6189722cdabffd69132ad0a",
+      "merged": "2027-01-01T18:48:11+00:00",
+      "pr": "https://github.com/menckley/settlements-eex/pull/20",
+      "title": "[settlements-eex] GO : l'échéance de janvier en cours n'est plus collectée alors qu'elle cote jusqu'à fin janvier",
+      "issue_repo": "audit-repos",
+      "issue": 117,
+      "security": false
+    },
+    {
+      "target": "settlements-eex",
+      "sha": "c5b072645bdcb58db5e77855d992e8b58f04e1fa",
+      "merged": "2027-01-01T18:48:23+00:00",
+      "pr": "https://github.com/menckley/settlements-eex/pull/21",
+      "title": "[settlements-eex] NOTICE : planification périmée, cron-job.org et garde-fou absents",
+      "issue_repo": "audit-repos",
+      "issue": 122,
       "security": false
     }
   ],
@@ -1114,7 +1101,7 @@
     {
       "type": "clarify",
       "at": "2027-01-01T18:08:24+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[menckleys-projects] Notebook : `n_steps` est ignoré par l'arbre binomial et des titres sont périmés",
       "issue": "https://github.com/menckley/audit-repos/issues/98",
       "security": false,
@@ -1123,7 +1110,7 @@
     {
       "type": "merged",
       "at": "2027-01-01T18:16:03+00:00",
-      "reported": false,
+      "reported": true,
       "title": "Correctif de sécurité",
       "pr": "https://github.com/menckley/pricer/pull/30",
       "issue": "https://github.com/menckley/audit-securite/issues/9",
@@ -1133,7 +1120,7 @@
     {
       "type": "human",
       "at": "2027-01-01T18:16:03+00:00",
-      "reported": false,
+      "reported": true,
       "title": "Correctif de sécurité",
       "issue": "https://github.com/menckley/audit-securite/issues/9",
       "security": true,
@@ -1142,7 +1129,7 @@
     {
       "type": "merged",
       "at": "2027-01-01T18:16:09+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[menckleys-projects] Tester réellement `monte_carlo` avec q≠0 et exécuter le code du notebook en CI",
       "pr": "https://github.com/menckley/menckleys-projects/pull/8",
       "issue": "https://github.com/menckley/audit-repos/issues/95",
@@ -1152,7 +1139,7 @@
     {
       "type": "merged",
       "at": "2027-01-01T18:16:20+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[menckleys-projects] Épingler la version de ruff pour qu'une nouvelle release ne fasse pas échouer `main`",
       "pr": "https://github.com/menckley/menckleys-projects/pull/9",
       "issue": "https://github.com/menckley/audit-repos/issues/96",
@@ -1162,7 +1149,7 @@
     {
       "type": "merged",
       "at": "2027-01-01T18:16:27+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[newsletter] README : la passe de vérification annoncée ne tourne pas en production",
       "pr": "https://github.com/menckley/newsletter/pull/17",
       "issue": "https://github.com/menckley/audit-repos/issues/100",
@@ -1172,7 +1159,7 @@
     {
       "type": "human",
       "at": "2027-01-01T18:16:27+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[newsletter] README : la passe de vérification annoncée ne tourne pas en production",
       "issue": "https://github.com/menckley/audit-repos/issues/100",
       "security": false,
@@ -1181,7 +1168,7 @@
     {
       "type": "merged",
       "at": "2027-01-01T18:34:21+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[power-hpfc] La CI va échouer sur pillow 13.0.0 (CVE-2026-137940), sans version corrigée installable",
       "pr": "https://github.com/menckley/power-hpfc/pull/45",
       "issue": "https://github.com/menckley/audit-repos/issues/105",
@@ -1191,7 +1178,7 @@
     {
       "type": "review",
       "at": "2027-01-01T18:35:36+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[power-hpfc] Reconstruire une séance passée peut tronquer le fichier mensuel du spot archivé",
       "pr": "https://github.com/menckley/power-hpfc/pull/46",
       "issue": "https://github.com/menckley/audit-repos/issues/108",
@@ -1201,7 +1188,7 @@
     {
       "type": "review",
       "at": "2027-01-01T18:36:37+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[power-hpfc] La notice décrit un run quotidien et une calibration qui ne correspondent plus au code",
       "pr": "https://github.com/menckley/power-hpfc/pull/47",
       "issue": "https://github.com/menckley/audit-repos/issues/110",
@@ -1211,7 +1198,7 @@
     {
       "type": "merged",
       "at": "2027-01-01T18:36:43+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[pricer] Un profil CSV sans fuseau est lu en UTC sans erreur et décale la livraison de 1 à 2 heures",
       "pr": "https://github.com/menckley/pricer/pull/31",
       "issue": "https://github.com/menckley/audit-repos/issues/111",
@@ -1221,15 +1208,54 @@
     {
       "type": "merged",
       "at": "2027-01-01T18:36:54+00:00",
-      "reported": false,
+      "reported": true,
       "title": "[pricer] Backtest : les contrats indexés sont rejoués comme des prix fixes et les contrats EEX cotés sont écartés",
       "pr": "https://github.com/menckley/pricer/pull/32",
       "issue": "https://github.com/menckley/audit-repos/issues/113",
       "security": false,
       "repo": "pricer"
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:48:01+00:00",
+      "reported": true,
+      "title": "[settlements-eex] Power France : le Cal-27, entré en livraison, est toujours suivi (années codées en dur)",
+      "pr": "https://github.com/menckley/settlements-eex/pull/19",
+      "issue": "https://github.com/menckley/audit-repos/issues/116",
+      "security": false,
+      "repo": "settlements-eex"
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:48:11+00:00",
+      "reported": true,
+      "title": "[settlements-eex] GO : l'échéance de janvier en cours n'est plus collectée alors qu'elle cote jusqu'à fin janvier",
+      "pr": "https://github.com/menckley/settlements-eex/pull/20",
+      "issue": "https://github.com/menckley/audit-repos/issues/117",
+      "security": false,
+      "repo": "settlements-eex"
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:48:23+00:00",
+      "reported": true,
+      "title": "[settlements-eex] NOTICE : planification périmée, cron-job.org et garde-fou absents",
+      "pr": "https://github.com/menckley/settlements-eex/pull/21",
+      "issue": "https://github.com/menckley/audit-repos/issues/122",
+      "security": false,
+      "repo": "settlements-eex"
+    },
+    {
+      "type": "human",
+      "at": "2027-01-01T18:48:23+00:00",
+      "reported": true,
+      "title": "[settlements-eex] NOTICE : planification périmée, cron-job.org et garde-fou absents",
+      "issue": "https://github.com/menckley/audit-repos/issues/122",
+      "security": false,
+      "detail": "Noter la date d'expiration du jeton GitHub utilisé par cron-job.org et activer l'alerte d'échec de cron-job.org."
     }
   ],
-  "last_bilan": "2026-12-30T11:43:03+00:00",
+  "last_bilan": "2027-01-01T18:48:38+00:00",
   "seen": [
     "major:settlements-eex#4",
     "major:power-hpfc#9",
