@@ -254,8 +254,82 @@
       "at": "2027-01-01T10:02:27+00:00"
     },
     "settlements-eex": {
-      "status": "pending",
-      "attempts": 0
+      "status": "done",
+      "attempts": 0,
+      "deferred": [],
+      "created": [
+        {
+          "repo": "audit-repos",
+          "number": 116,
+          "url": "https://github.com/menckley/audit-repos/issues/116",
+          "title": "Power France : le Cal-27, entré en livraison, est toujours suivi (années codées en dur)",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "critique",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 117,
+          "url": "https://github.com/menckley/audit-repos/issues/117",
+          "title": "GO : l'échéance de janvier en cours n'est plus collectée alors qu'elle cote jusqu'à fin janvier",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "critique",
+          "effort": "S"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 118,
+          "url": "https://github.com/menckley/audit-repos/issues/118",
+          "title": "N'envoyer un e-mail que pour une séance nouvelle (week-ends et jours fériés)",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "haute",
+          "effort": "S"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 119,
+          "url": "https://github.com/menckley/audit-repos/issues/119",
+          "title": "Suivre aussi les GO éoliennes (EGOW) et le panier éolien-hydro-solaire",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "moyenne",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 120,
+          "url": "https://github.com/menckley/audit-repos/issues/120",
+          "title": "Collecter le CO2 (EUA) et calculer un vrai clean spark spread",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "moyenne",
+          "effort": "M"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 121,
+          "url": "https://github.com/menckley/audit-repos/issues/121",
+          "title": "Stocker le M+2 power pour que le Month-Ahead ait un historique exploitable",
+          "categorie": "operationnel",
+          "auto": false,
+          "priorite": "basse",
+          "effort": "XS"
+        },
+        {
+          "repo": "audit-repos",
+          "number": 122,
+          "url": "https://github.com/menckley/audit-repos/issues/122",
+          "title": "NOTICE : planification périmée, cron-job.org et garde-fou absents",
+          "categorie": "maintenance",
+          "auto": true,
+          "priorite": "basse",
+          "effort": "XS"
+        }
+      ],
+      "at": "2027-01-01T10:05:07+00:00"
     }
   },
   "recap_issue": null,
