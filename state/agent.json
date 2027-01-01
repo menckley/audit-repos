@@ -13,6 +13,20 @@
       "fix_attempted": false,
       "branch_updated": false,
       "human": ""
+    },
+    {
+      "target": "power-hpfc",
+      "number": 46,
+      "url": "https://github.com/menckley/power-hpfc/pull/46",
+      "branch": "agent/spot-archive-tronquee-seance-passee",
+      "title": "[power-hpfc] Reconstruire une séance passée peut tronquer le fichier mensuel du spot archivé",
+      "issue_repo": "audit-repos",
+      "issue": 108,
+      "security": false,
+      "opened": "2027-01-01T18:19:25+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": ""
     }
   ],
   "watch": [
