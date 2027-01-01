@@ -1,71 +1,15 @@
 {
   "pending": [
     {
-      "target": "power-hpfc",
-      "number": 45,
-      "url": "https://github.com/menckley/power-hpfc/pull/45",
-      "branch": "agent/pip-audit-pillow-bloque-ci",
-      "title": "[power-hpfc] La CI va échouer sur pillow 13.0.0 (CVE-2026-137940), sans version corrigée installable",
+      "target": "settlements-eex",
+      "number": 19,
+      "url": "https://github.com/menckley/settlements-eex/pull/19",
+      "branch": "agent/calendars-power-codes-en-dur",
+      "title": "[settlements-eex] Power France : le Cal-27, entré en livraison, est toujours suivi (années codées en dur)",
       "issue_repo": "audit-repos",
-      "issue": 105,
+      "issue": 116,
       "security": false,
-      "opened": "2027-01-01T18:18:13+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": ""
-    },
-    {
-      "target": "power-hpfc",
-      "number": 46,
-      "url": "https://github.com/menckley/power-hpfc/pull/46",
-      "branch": "agent/spot-archive-tronquee-seance-passee",
-      "title": "[power-hpfc] Reconstruire une séance passée peut tronquer le fichier mensuel du spot archivé",
-      "issue_repo": "audit-repos",
-      "issue": 108,
-      "security": false,
-      "opened": "2027-01-01T18:19:25+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": ""
-    },
-    {
-      "target": "power-hpfc",
-      "number": 47,
-      "url": "https://github.com/menckley/power-hpfc/pull/47",
-      "branch": "agent/notice-perimee-run-quotidien",
-      "title": "[power-hpfc] La notice décrit un run quotidien et une calibration qui ne correspondent plus au code",
-      "issue_repo": "audit-repos",
-      "issue": 110,
-      "security": false,
-      "opened": "2027-01-01T18:21:14+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": ""
-    },
-    {
-      "target": "pricer",
-      "number": 31,
-      "url": "https://github.com/menckley/pricer/pull/31",
-      "branch": "agent/csv-horodatage-sans-fuseau-accepte",
-      "title": "[pricer] Un profil CSV sans fuseau est lu en UTC sans erreur et décale la livraison de 1 à 2 heures",
-      "issue_repo": "audit-repos",
-      "issue": 111,
-      "security": false,
-      "opened": "2027-01-01T18:24:13+00:00",
-      "fix_attempted": false,
-      "branch_updated": false,
-      "human": ""
-    },
-    {
-      "target": "pricer",
-      "number": 32,
-      "url": "https://github.com/menckley/pricer/pull/32",
-      "branch": "agent/backtest-contrats-indexes-rejoues-en-prix-fixe",
-      "title": "[pricer] Backtest : les contrats indexés sont rejoués comme des prix fixes et les contrats EEX cotés sont écartés",
-      "issue_repo": "audit-repos",
-      "issue": 113,
-      "security": false,
-      "opened": "2027-01-01T18:27:14+00:00",
+      "opened": "2027-01-01T18:38:09+00:00",
       "fix_attempted": false,
       "branch_updated": false,
       "human": ""
@@ -110,6 +54,36 @@
       "title": "[newsletter] README : la passe de vérification annoncée ne tourne pas en production",
       "issue_repo": "audit-repos",
       "issue": 100,
+      "security": false
+    },
+    {
+      "target": "power-hpfc",
+      "sha": "10420f7735881c3dbd3c340fc6aee496880ce4a3",
+      "merged": "2027-01-01T18:34:21+00:00",
+      "pr": "https://github.com/menckley/power-hpfc/pull/45",
+      "title": "[power-hpfc] La CI va échouer sur pillow 13.0.0 (CVE-2026-137940), sans version corrigée installable",
+      "issue_repo": "audit-repos",
+      "issue": 105,
+      "security": false
+    },
+    {
+      "target": "pricer",
+      "sha": "7d19d47a4a4d2774f96a88fb2165a526e526f45a",
+      "merged": "2027-01-01T18:36:43+00:00",
+      "pr": "https://github.com/menckley/pricer/pull/31",
+      "title": "[pricer] Un profil CSV sans fuseau est lu en UTC sans erreur et décale la livraison de 1 à 2 heures",
+      "issue_repo": "audit-repos",
+      "issue": 111,
+      "security": false
+    },
+    {
+      "target": "pricer",
+      "sha": "4e198b2d8fbfe9f208beb445ae8d00449315ad49",
+      "merged": "2027-01-01T18:36:54+00:00",
+      "pr": "https://github.com/menckley/pricer/pull/32",
+      "title": "[pricer] Backtest : les contrats indexés sont rejoués comme des prix fixes et les contrats EEX cotés sont écartés",
+      "issue_repo": "audit-repos",
+      "issue": 113,
       "security": false
     }
   ],
@@ -1175,6 +1149,56 @@
       "issue": "https://github.com/menckley/audit-repos/issues/100",
       "security": false,
       "detail": "Décider s'il faut activer VERIFICATION en production."
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:34:21+00:00",
+      "reported": false,
+      "title": "[power-hpfc] La CI va échouer sur pillow 13.0.0 (CVE-2026-137940), sans version corrigée installable",
+      "pr": "https://github.com/menckley/power-hpfc/pull/45",
+      "issue": "https://github.com/menckley/audit-repos/issues/105",
+      "security": false,
+      "repo": "power-hpfc"
+    },
+    {
+      "type": "review",
+      "at": "2027-01-01T18:35:36+00:00",
+      "reported": false,
+      "title": "[power-hpfc] Reconstruire une séance passée peut tronquer le fichier mensuel du spot archivé",
+      "pr": "https://github.com/menckley/power-hpfc/pull/46",
+      "issue": "https://github.com/menckley/audit-repos/issues/108",
+      "security": false,
+      "detail": "la CI est rouge et je n'ai pas trouvé de correction sûre."
+    },
+    {
+      "type": "review",
+      "at": "2027-01-01T18:36:37+00:00",
+      "reported": false,
+      "title": "[power-hpfc] La notice décrit un run quotidien et une calibration qui ne correspondent plus au code",
+      "pr": "https://github.com/menckley/power-hpfc/pull/47",
+      "issue": "https://github.com/menckley/audit-repos/issues/110",
+      "security": false,
+      "detail": "la CI est rouge et je n'ai pas trouvé de correction sûre."
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:36:43+00:00",
+      "reported": false,
+      "title": "[pricer] Un profil CSV sans fuseau est lu en UTC sans erreur et décale la livraison de 1 à 2 heures",
+      "pr": "https://github.com/menckley/pricer/pull/31",
+      "issue": "https://github.com/menckley/audit-repos/issues/111",
+      "security": false,
+      "repo": "pricer"
+    },
+    {
+      "type": "merged",
+      "at": "2027-01-01T18:36:54+00:00",
+      "reported": false,
+      "title": "[pricer] Backtest : les contrats indexés sont rejoués comme des prix fixes et les contrats EEX cotés sont écartés",
+      "pr": "https://github.com/menckley/pricer/pull/32",
+      "issue": "https://github.com/menckley/audit-repos/issues/113",
+      "security": false,
+      "repo": "pricer"
     }
   ],
   "last_bilan": "2026-12-30T11:43:03+00:00",
