@@ -1,5 +1,20 @@
 {
-  "pending": [],
+  "pending": [
+    {
+      "target": "pricer",
+      "number": 30,
+      "url": "https://github.com/menckley/pricer/pull/30",
+      "branch": "agent/journal-app-ecrit-dans-depot-public",
+      "title": "Correctif de sécurité",
+      "issue_repo": "audit-securite",
+      "issue": 9,
+      "security": true,
+      "opened": "2027-01-01T18:05:30+00:00",
+      "fix_attempted": false,
+      "branch_updated": false,
+      "human": "Voir l'issue privée."
+    }
+  ],
   "watch": [],
   "log": [
     {
